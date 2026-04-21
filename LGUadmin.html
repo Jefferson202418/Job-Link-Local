@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>LGU Employment Officer - Job Link Local</title>
+	<style>
+		:root {
+			--primary: #1f4b99;
+			--primary-strong: #163976;
+			--ink-1: #0f172a;
+			--ink-2: #334155;
+			--surface: #ffffff;
+			--surface-soft: #f4f7fb;
+			--border: #d7e0ec;
+			--landing-bg: radial-gradient(circle at 18% 14%, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0) 45%), radial-gradient(circle at 86% 82%, rgba(14, 116, 144, 0.18) 0%, rgba(14, 116, 144, 0) 42%), linear-gradient(135deg, #070f1f 0%, #0d1e39 48%, #183a75 100%);
+			--card-gradient: linear-gradient(135deg, #1f4b99 0%, #2d5db0 100%);
+			--card-gradient-alt: linear-gradient(135deg, #0f766e 0%, #0f8f84 100%);
+		}
+
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: 'Open Sans', Arial, sans-serif;
+			color: var(--ink-1);
+			background: #e9eef5;
+		}
+
+		.navbar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: #fff;
+			padding: 14px 24px;
+			box-shadow: 0 2px 8px rgb(0 0 0 / 0.05);
+			position: sticky;
+			top: 0;
+			z-index: 100;
+		}
+
+		.logo {
+			font-weight: 800;
+			font-size: 22px;
+			color: var(--primary);
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin: 0;
+		}
+
+		.logo-job {
+			color: #fff;
+			background: var(--primary-strong);
+			width: 38px;
+			height: 38px;
+			border-radius: 8px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 14px;
+			letter-spacing: 0.8px;
+			text-transform: uppercase;
+			box-shadow: 0 5px 12px rgba(11, 58, 171, 0.22);
+		}
+
+		.badge {
+			background: #163976;
+			color: #fff;
+			padding: 5px 12px;
+			border-radius: 20px;
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.4px;
+		}
+
+		.btn {
+			border: none;
+			border-radius: 8px;
+			padding: 10px 14px;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		.btn-primary { background: var(--primary); color: #fff; }
+		.btn-primary:hover { background: var(--primary-strong); }
+		.btn-ghost { background: transparent; border: 1px solid #b7c6dc; color: #123269; }
+		.btn-danger { background: #dc2626; color: #fff; }
+
+		#landing {
+			min-height: calc(100vh - 70px);
+			padding: 48px 24px 60px;
+			background: var(--landing-bg);
+			color: #fff;
+		}
+
+		.landing-wrap {
+			max-width: 1080px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		.landing-wrap h1 {
+			font-size: 44px;
+			margin: 0 0 8px;
+			text-shadow: 0 8px 24px rgba(2, 6, 23, 0.5);
+		}
+
+		.landing-wrap p {
+			margin: 0;
+			color: #dbeafe;
+			font-size: 18px;
+		}
+
+		.feature-grid {
+			margin-top: 34px;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+			gap: 16px;
+		}
+
+		.feature-card {
+			background: rgba(15, 23, 42, 0.58);
+			border: 1px solid rgba(148, 163, 184, 0.44);
+			border-radius: 12px;
+			padding: 20px;
+			text-align: left;
+		}
+
+		.feature-card h3 {
+			margin: 0 0 8px;
+			font-size: 18px;
+			color: #f8fafc;
+		}
+
+		.feature-card p {
+			margin: 0;
+			color: #dbeafe;
+			font-size: 14px;
+			line-height: 1.5;
+		}
+
+		.landing-actions {
+			margin-top: 30px;
+			display: flex;
+			gap: 10px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		#loginPage {
+			display: none;
+			min-height: calc(100vh - 70px);
+			align-items: center;
+			justify-content: center;
+			background: linear-gradient(120deg, #0f172a 0%, #1e3557 52%, #25467a 100%);
+			padding: 24px;
+		}
+
+		.login-card {
+			width: min(440px, 100%);
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(148, 163, 184, 0.35);
+			border-radius: 14px;
+			padding: 28px;
+			color: #fff;
+			text-align: center;
+		}
+
+		.login-card input {
+			width: 100%;
+			margin-bottom: 12px;
+			border-radius: 8px;
+			border: 1px solid #cbd5e1;
+			padding: 11px 12px;
+			font-size: 14px;
+		}
+
+		#dashboard {
+			display: none;
+			padding: 26px;
+			background: var(--surface-soft);
+			min-height: calc(100vh - 70px);
+		}
+
+		.dash-top {
+			background: linear-gradient(135deg, #0b1220 0%, #172554 58%, #1e3a8a 100%);
+			color: #fff;
+			border-radius: 12px;
+			padding: 24px;
+			margin-bottom: 18px;
+		}
+
+		.dash-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+			gap: 12px;
+			margin: 14px 0 18px;
+		}
+
+		.stat {
+			background: #fff;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			padding: 14px;
+		}
+
+		.stat h4 {
+			margin: 0 0 6px;
+			color: #475569;
+			font-size: 12px;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.stat div {
+			font-size: 28px;
+			font-weight: 800;
+			color: #1d4ed8;
+		}
+
+		.quick-nav {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+			gap: 10px;
+			margin-bottom: 16px;
+		}
+
+		.quick-nav .btn {
+			padding: 12px;
+			color: #fff;
+		}
+
+		.quick-nav .btn:nth-child(1) { background: var(--card-gradient); }
+		.quick-nav .btn:nth-child(2) { background: var(--card-gradient-alt); }
+		.quick-nav .btn:nth-child(3) { background: #1e3a8a; }
+		.quick-nav .btn:nth-child(4) { background: #0f766e; }
+		.quick-nav .btn:nth-child(5) { background: #334155; }
+
+		.panel {
+			display: none;
+			background: #fff;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 18px;
+			margin-bottom: 14px;
+		}
+
+		.panel.active { display: block; }
+		.panel h2 { margin: 0 0 12px; color: #0f2f66; }
+
+		.table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.table th,
+		.table td {
+			border-bottom: 1px solid #e2e8f0;
+			padding: 10px;
+			text-align: left;
+			font-size: 14px;
+			vertical-align: top;
+		}
+
+		.table th {
+			color: #1e40af;
+			font-size: 13px;
+			text-transform: uppercase;
+			letter-spacing: 0.35px;
+		}
+
+		.muted { color: #64748b; }
+
+		.tag {
+			display: inline-block;
+			font-size: 12px;
+			font-weight: 700;
+			padding: 3px 8px;
+			border-radius: 999px;
+			background: #dbeafe;
+			color: #1e3a8a;
+		}
+
+		.tag.pending { background: #fef3c7; color: #92400e; }
+		.tag.approved { background: #dcfce7; color: #166534; }
+		.tag.rejected { background: #fee2e2; color: #991b1b; }
+
+		.panel#settingsPanel {
+			background: #f7fafc;
+			border-color: #cbd5e1;
+			box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+		}
+
+		.panel#settingsPanel h2 {
+			color: #1f3c6e;
+		}
+
+		.panel#settingsPanel .list-card {
+			border-color: #d1d9e3;
+			background: #ffffff;
+		}
+
+		.panel#settingsPanel h3 {
+			margin: 0 0 12px;
+			color: #223258;
+			font-size: 16px;
+		}
+
+		.panel#settingsPanel input {
+			background: #f3f6f9;
+			border-color: #cbd5e1;
+			color: #0f172a;
+		}
+
+		.panel#settingsPanel .btn-primary {
+			background: #1f4b99;
+		}
+
+		.list-card {
+			border: 1px solid #e2e8f0;
+			border-radius: 10px;
+			padding: 12px;
+			margin-bottom: 10px;
+			background: #f8fbff;
+		}
+
+		#toast {
+			position: fixed;
+			right: 14px;
+			bottom: 14px;
+			background: #0f172a;
+			color: #fff;
+			padding: 10px 12px;
+			border-radius: 8px;
+			font-size: 13px;
+			display: none;
+			z-index: 999;
+		}
+
+		@media (max-width: 700px) {
+			.landing-wrap h1 { font-size: 32px; }
+			#dashboard { padding: 16px; }
+			.table th, .table td { font-size: 13px; }
+		}
+	</style>
+</head>
+<body>
+	<div class="navbar">
+		<h2 class="logo"><span class="logo-job">Job</span> Link Local <span class="badge">LGU</span></h2>
+		<div id="navActions"></div>
+	</div>
+
+	<section id="landing">
+		<div class="landing-wrap">
+			<h1>Community Admin / LGU Employment Officer</h1>
+			<p>Local workforce governance tools for approvals, analytics, and community matching.</p>
+
+			<div class="feature-grid">
+				<article class="feature-card">
+					<h3>Job Posting Approval System</h3>
+					<p>Review and approve job postings before publication. Ensures quality and legitimacy of job listings.</p>
+				</article>
+				<article class="feature-card">
+					<h3>Workforce Analytics Dashboard</h3>
+					<p>View employment trends, job demand, and skill gaps. Supports local employment planning.</p>
+				</article>
+				<article class="feature-card">
+					<h3>Employer Monitoring</h3>
+					<p>Track participating employers and hiring activity. Ensures compliance and fair hiring practices.</p>
+				</article>
+				<article class="feature-card">
+					<h3>Community Job Matching Insights</h3>
+					<p>Identify in-demand skills in the community. Helps guide training and livelihood programs.</p>
+				</article>
+			</div>
+
+			<div class="landing-actions">
+				<button class="btn btn-primary" onclick="openLogin()">LGU Officer Login</button>
+				<button class="btn btn-ghost" onclick="goMain()">Back to Main Site</button>
+			</div>
+		</div>
+	</section>
+
+	<section id="loginPage">
+		<div class="login-card">
+			<h2 style="margin-top:0">LGU Officer Access</h2>
+			<input id="username" type="text" placeholder="LGU Username" />
+			<input id="password" type="password" placeholder="Password" />
+			<button class="btn btn-primary" style="width:100%" onclick="login()">Login</button>
+			<button class="btn btn-ghost" style="width:100%; margin-top:8px; color:#dbeafe; border-color:#93c5fd" onclick="backLanding()">Back</button>
+		</div>
+	</section>
+
+	<main id="dashboard">
+		<section class="dash-top">
+			<h1 style="margin:0 0 8px">LGU Employment Operations</h1>
+			<p style="margin:0;color:#dbeafe">Review postings, monitor employers, and analyze workforce demand in one place.</p>
+		</section>
+
+		<section class="dash-grid">
+			<div class="stat"><h4>Pending Approvals</h4><div id="stPending">0</div></div>
+			<div class="stat"><h4>Approved Jobs</h4><div id="stApproved">0</div></div>
+			<div class="stat"><h4>Employers</h4><div id="stEmployers">0</div></div>
+			<div class="stat"><h4>Applications</h4><div id="stApplications">0</div></div>
+		</section>
+
+		<section class="quick-nav">
+			<button class="btn" onclick="showPanel('approvalPanel')">Approval System</button>
+			<button class="btn" onclick="showPanel('analyticsPanel')">Workforce Analytics</button>
+			<button class="btn" onclick="showPanel('employerPanel')">Employer Monitoring</button>
+			<button class="btn" onclick="showPanel('skillsPanel')">Skill Insights</button>
+			<button class="btn" onclick="showPanel('settingsPanel')">Settings</button>
+		</section>
+
+		<section id="approvalPanel" class="panel active">
+			<h2>Job Posting Approval System</h2>
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Job</th>
+						<th>Employer</th>
+						<th>Status</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody id="approvalBody"></tbody>
+			</table>
+		</section>
+
+		<section id="analyticsPanel" class="panel">
+			<h2>Workforce Analytics Dashboard</h2>
+			<div id="analyticsList"></div>
+		</section>
+
+		<section id="employerPanel" class="panel">
+			<h2>Employer Monitoring</h2>
+			<div id="employerList"></div>
+		</section>
+
+		<section id="skillsPanel" class="panel">
+			<h2>Community Job Matching Insights</h2>
+			<div id="skillsList"></div>
+		</section>
+
+		<section id="settingsPanel" class="panel">
+			<h2>Settings</h2>
+			<div class="list-card">
+				<h3>Change Password</h3>
+				<input id="currentPassword" type="password" placeholder="Current Password" />
+				<input id="newPassword" type="password" placeholder="New Password" />
+				<input id="confirmPassword" type="password" placeholder="Confirm New Password" />
+				<button class="btn btn-primary" style="width:100%" onclick="changePassword()">Save Password</button>
+			</div>
+			<div class="list-card">
+				<h3>Add Admin</h3>
+				<input id="newAdminUsername" type="text" placeholder="New Admin Username" />
+				<input id="newAdminPassword" type="password" placeholder="Password" />
+				<input id="newAdminPasswordConfirm" type="password" placeholder="Confirm Password" />
+				<button class="btn btn-primary" style="width:100%" onclick="addAdmin()">Add Admin</button>
+			</div>
+			<div id="adminList" class="list-card"></div>
+		</section>
+	</main>
+
+	<div id="toast"></div>
+
+	<script>
+		const JOBS_KEY = 'jobs';
+		const EMPLOYER_JOBS_KEY = 'employer_jobs';
+		const CV_KEY = 'applicantCVs';
+		const USER_KEY = 'users';
+		const ADMIN_KEY = 'lguAdmins';
+		const CURRENT_ADMIN_KEY = 'lguCurrentAdmin';
+		const SESSION_KEY = 'lguOfficerToken';
+
+		function seedJobsIfEmpty() {
+			const jobs = JSON.parse(localStorage.getItem(JOBS_KEY) || '[]');
+			if (jobs.length) return;
+			const seed = [
+				{ id: 'JOB-1001', title: 'Barangay Admin Clerk', company: 'San Roque Services', requirements: 'data entry, communication, microsoft excel', status: 'Pending' },
+				{ id: 'JOB-1002', title: 'Community Health Assistant', company: 'Olongapo Health Network', requirements: 'nursing, patient care, documentation', status: 'Pending' },
+				{ id: 'JOB-1003', title: 'Retail Cashier', company: 'Harbor Mall Mart', requirements: 'customer service, cash handling, POS', status: 'Approved' }
+			];
+			localStorage.setItem(JOBS_KEY, JSON.stringify(seed));
+		}
+
+		function seedAdminsIfEmpty() {
+			const admins = JSON.parse(localStorage.getItem(ADMIN_KEY) || '[]');
+			if (admins.length) return;
+			const seed = [
+				{ username: 'lgu.admin', password: '123' }
+			];
+			localStorage.setItem(ADMIN_KEY, JSON.stringify(seed));
+		}
+
+		function getAdmins() {
+			return JSON.parse(localStorage.getItem(ADMIN_KEY) || '[]');
+		}
+
+		function saveAdmins(admins) {
+			localStorage.setItem(ADMIN_KEY, JSON.stringify(admins));
+		}
+
+		function getCurrentAdmin() {
+			return localStorage.getItem(CURRENT_ADMIN_KEY) || '';
+		}
+
+		function setCurrentAdmin(username) {
+			localStorage.setItem(CURRENT_ADMIN_KEY, username);
+		}
+
+		function openLogin() {
+			document.getElementById('landing').style.display = 'none';
+			document.getElementById('dashboard').style.display = 'none';
+			document.getElementById('loginPage').style.display = 'flex';
+		}
+
+		function backLanding() {
+			document.getElementById('landing').style.display = 'block';
+			document.getElementById('loginPage').style.display = 'none';
+			document.getElementById('dashboard').style.display = 'none';
+		}
+
+		function goMain() {
+			window.location.href = 'index.html';
+		}
+
+		function login() {
+			const u = (document.getElementById('username').value || '').trim();
+			const p = document.getElementById('password').value || '';
+			const admins = getAdmins();
+			const found = admins.find((item) => item.username === u && item.password === p);
+			if (found) {
+				localStorage.setItem(SESSION_KEY, String(Date.now()));
+				setCurrentAdmin(u);
+				openDashboard();
+			} else {
+				notify('Invalid LGU credentials.');
+			}
+		}
+
+		function logout() {
+			localStorage.removeItem(SESSION_KEY);
+			localStorage.removeItem(CURRENT_ADMIN_KEY);
+			document.getElementById('navActions').innerHTML = '';
+			backLanding();
+		}
+
+		function openDashboard() {
+			document.getElementById('landing').style.display = 'none';
+			document.getElementById('loginPage').style.display = 'none';
+			document.getElementById('dashboard').style.display = 'block';
+			document.getElementById('navActions').innerHTML = '<span style="margin-right:10px;font-weight:700;color:#163976">' + esc(getCurrentAdmin() || 'LGU Officer') + '</span><button class="btn btn-danger" onclick="logout()">Logout</button>';
+			renderAll();
+		}
+
+		function changePassword() {
+			const current = document.getElementById('currentPassword').value || '';
+			const next = document.getElementById('newPassword').value || '';
+			const confirm = document.getElementById('confirmPassword').value || '';
+			const username = getCurrentAdmin();
+			if (!username) {
+				notify('No admin is currently signed in.');
+				return;
+			}
+			if (!current || !next || !confirm) {
+				notify('Fill in all password fields.');
+				return;
+			}
+			if (next !== confirm) {
+				notify('New passwords do not match.');
+				return;
+			}
+			const admins = getAdmins();
+			const admin = admins.find((item) => item.username === username);
+			if (!admin || admin.password !== current) {
+				notify('Current password is incorrect.');
+				return;
+			}
+			admin.password = next;
+			saveAdmins(admins);
+			document.getElementById('currentPassword').value = '';
+			document.getElementById('newPassword').value = '';
+			document.getElementById('confirmPassword').value = '';
+			notify('Password updated successfully.');
+		}
+
+		function addAdmin() {
+			const username = (document.getElementById('newAdminUsername').value || '').trim();
+			const password = document.getElementById('newAdminPassword').value || '';
+			const confirm = document.getElementById('newAdminPasswordConfirm').value || '';
+			if (!username || !password || !confirm) {
+				notify('Fill in all admin fields.');
+				return;
+			}
+			if (password !== confirm) {
+				notify('Password confirmation does not match.');
+				return;
+			}
+			const admins = getAdmins();
+			if (admins.some((item) => item.username === username)) {
+				notify('That username already exists.');
+				return;
+			}
+			admins.push({ username, password });
+			saveAdmins(admins);
+			document.getElementById('newAdminUsername').value = '';
+			document.getElementById('newAdminPassword').value = '';
+			document.getElementById('newAdminPasswordConfirm').value = '';
+			renderAdminList();
+			notify('New admin added successfully.');
+		}
+
+		function renderAdminList() {
+			const list = document.getElementById('adminList');
+			const admins = getAdmins();
+			if (!admins.length) {
+				list.innerHTML = '<p class="muted">No admin accounts available.</p>';
+				return;
+			}
+			list.innerHTML = '<strong>Admin accounts</strong>' + admins.map((item) => '<div class="muted" style="margin-top:6px">' + esc(item.username) + '</div>').join('');
+		}
+
+		function showPanel(id) {
+			document.querySelectorAll('.panel').forEach((el) => el.classList.remove('active'));
+			document.getElementById(id).classList.add('active');
+		}
+
+		function notify(text) {
+			const t = document.getElementById('toast');
+			t.textContent = text;
+			t.style.display = 'block';
+			setTimeout(() => { t.style.display = 'none'; }, 2200);
+		}
+
+		function getJobs() {
+			return JSON.parse(localStorage.getItem(JOBS_KEY) || '[]');
+		}
+
+		function saveJobs(jobs) {
+			localStorage.setItem(JOBS_KEY, JSON.stringify(jobs));
+		}
+
+		function normalizeStatus(value) {
+			const v = String(value || '').toLowerCase();
+			if (v === 'approved' || v === 'published') return 'approved';
+			if (v === 'rejected' || v === 'reject' || v === 'declined') return 'rejected';
+			return 'pending';
+		}
+
+		function displayStatus(status) {
+			const normalized = normalizeStatus(status);
+			if (normalized === 'approved') return 'Approved';
+			if (normalized === 'rejected') return 'Rejected';
+			return 'Pending';
+		}
+
+		function updateStatus(index, status) {
+			const jobs = getJobs();
+			if (!jobs[index]) return;
+
+			const normalized = normalizeStatus(status);
+			jobs[index].status = normalized;
+			jobs[index].reviewedAt = new Date().toISOString();
+			jobs[index].reviewedBy = 'LGU Employment Officer';
+			saveJobs(jobs);
+
+			const employerJobs = JSON.parse(localStorage.getItem(EMPLOYER_JOBS_KEY) || '[]');
+			if (Array.isArray(employerJobs) && employerJobs.length) {
+				const target = jobs[index];
+				employerJobs.forEach((item) => {
+					const sameId = target.id && item.id && String(item.id) === String(target.id);
+					const sameTitleEmployer =
+						String(item.title || '').trim().toLowerCase() === String(target.title || '').trim().toLowerCase() &&
+						String(item.company || '').trim().toLowerCase() === String(target.company || '').trim().toLowerCase();
+					if (sameId || sameTitleEmployer) {
+						item.status = normalized;
+						item.reviewedAt = jobs[index].reviewedAt;
+						item.reviewedBy = jobs[index].reviewedBy;
+					}
+				});
+				localStorage.setItem(EMPLOYER_JOBS_KEY, JSON.stringify(employerJobs));
+			}
+
+			renderAll();
+			notify('Job status updated to ' + displayStatus(normalized) + '.');
+		}
+
+		function renderStats(jobs) {
+			const users = JSON.parse(localStorage.getItem(USER_KEY) || '[]');
+			const cvs = JSON.parse(localStorage.getItem(CV_KEY) || '[]');
+			const pending = jobs.filter((j) => normalizeStatus(j.status) === 'pending').length;
+			const approved = jobs.filter((j) => normalizeStatus(j.status) === 'approved').length;
+			const employers = new Set(jobs.map((j) => (j.company || '').trim()).filter(Boolean));
+			document.getElementById('stPending').textContent = pending;
+			document.getElementById('stApproved').textContent = approved;
+			document.getElementById('stEmployers').textContent = employers.size;
+			document.getElementById('stApplications').textContent = cvs.length || users.length;
+		}
+
+		function renderApproval(jobs) {
+			const body = document.getElementById('approvalBody');
+			const pendingJobs = jobs
+				.map((job, i) => ({ job, i }))
+				.filter((entry) => normalizeStatus(entry.job.status) === 'pending');
+
+			if (!pendingJobs.length) {
+				body.innerHTML = '<tr><td colspan="4" class="muted">No job postings available.</td></tr>';
+				return;
+			}
+
+			body.innerHTML = pendingJobs.map(({ job, i }) => {
+				const normalizedStatus = normalizeStatus(job.status);
+				const status = displayStatus(normalizedStatus);
+				const cls = normalizedStatus;
+				const approveDisabled = normalizedStatus === 'approved' ? 'disabled' : '';
+				const rejectDisabled = normalizedStatus === 'rejected' ? 'disabled' : '';
+				return '<tr>' +
+					'<td><strong>' + esc(job.title || 'Untitled Job') + '</strong><br><span class="muted">' + esc(job.requirements || 'No requirements listed') + '</span></td>' +
+					'<td>' + esc(job.company || 'Unknown Employer') + '</td>' +
+					'<td><span class="tag ' + cls + '">' + esc(status) + '</span></td>' +
+					'<td>' +
+					'<button class="btn btn-primary" style="margin-right:6px;padding:7px 10px" onclick="updateStatus(' + i + ',\'approved\')" ' + approveDisabled + '>Approve</button>' +
+					'<button class="btn btn-danger" style="padding:7px 10px" onclick="updateStatus(' + i + ',\'rejected\')" ' + rejectDisabled + '>Reject</button>' +
+					'</td>' +
+					'</tr>';
+			}).join('');
+		}
+
+		function renderAnalytics(jobs) {
+			const holder = document.getElementById('analyticsList');
+			const byCategory = {};
+			jobs.forEach((job) => {
+				const key = (job.category || 'General').trim();
+				byCategory[key] = (byCategory[key] || 0) + 1;
+			});
+
+			const items = Object.entries(byCategory).sort((a, b) => b[1] - a[1]);
+			if (!items.length) {
+				holder.innerHTML = '<p class="muted">No analytics data yet.</p>';
+				return;
+			}
+
+			holder.innerHTML = items.map(([name, count]) =>
+				'<div class="list-card"><strong>' + esc(name) + '</strong><div class="muted">Job demand: ' + count + ' posting(s)</div></div>'
+			).join('');
+		}
+
+		function renderEmployers(jobs) {
+			const holder = document.getElementById('employerList');
+			const map = {};
+			jobs.forEach((job) => {
+				const company = (job.company || 'Unknown Employer').trim();
+				if (!map[company]) map[company] = { total: 0, approved: 0, pending: 0, rejected: 0 };
+				map[company].total += 1;
+				const st = normalizeStatus(job.status);
+				if (st === 'approved') map[company].approved += 1;
+				else if (st === 'rejected') map[company].rejected += 1;
+				else map[company].pending += 1;
+			});
+
+			const items = Object.entries(map).sort((a, b) => b[1].total - a[1].total);
+			if (!items.length) {
+				holder.innerHTML = '<p class="muted">No employers to monitor yet.</p>';
+				return;
+			}
+
+			holder.innerHTML = items.map(([name, info]) =>
+				'<div class="list-card"><strong>' + esc(name) + '</strong>' +
+				'<div class="muted">Total: ' + info.total + ' | Approved: ' + info.approved + ' | Pending: ' + info.pending + ' | Rejected: ' + info.rejected + '</div></div>'
+			).join('');
+		}
+
+		function renderSkills(jobs) {
+			const holder = document.getElementById('skillsList');
+			const counter = {};
+			jobs.forEach((job) => {
+				const bag = [job.title || '', job.requirements || ''].join(' ').toLowerCase();
+				bag.split(/[^a-z0-9+.#-]+/).map((w) => w.trim()).filter((w) => w.length >= 3).forEach((word) => {
+					const stop = ['with', 'from', 'that', 'this', 'your', 'have', 'will', 'and', 'for', 'the', 'are', 'job', 'jobs', 'role'];
+					if (stop.includes(word)) return;
+					counter[word] = (counter[word] || 0) + 1;
+				});
+			});
+
+			const top = Object.entries(counter).sort((a, b) => b[1] - a[1]).slice(0, 12);
+			if (!top.length) {
+				holder.innerHTML = '<p class="muted">No skill insights yet.</p>';
+				return;
+			}
+
+			holder.innerHTML = top.map(([skill, count]) =>
+				'<div class="list-card"><strong>' + esc(skill) + '</strong><div class="muted">Appears in ' + count + ' listing(s)</div></div>'
+			).join('');
+		}
+
+		function esc(text) {
+			const div = document.createElement('div');
+			div.textContent = text;
+			return div.innerHTML;
+		}
+
+		function renderAll() {
+			const jobs = getJobs();
+			renderStats(jobs);
+			renderApproval(jobs);
+			renderAnalytics(jobs);
+			renderEmployers(jobs);
+			renderSkills(jobs);
+			renderAdminList();
+		}
+
+		window.addEventListener('storage', (e) => {
+			if (e.key === JOBS_KEY || e.key === CV_KEY || e.key === USER_KEY || e.key === ADMIN_KEY) renderAll();
+		});
+
+		window.addEventListener('load', () => {
+			seedJobsIfEmpty();
+			seedAdminsIfEmpty();
+			if (localStorage.getItem(SESSION_KEY)) {
+				openDashboard();
+			} else {
+				openLogin();
+			}
+		});
+	</script>
+</body>
+</html>

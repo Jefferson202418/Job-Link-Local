@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - Job Link Local</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+
+    .navbar-links a:hover {
+      opacity: 0.8;
+    }
+
+    .btn-admin {
+      background: white;
+      color: #667eea;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-admin:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 100px 40px;
+      text-align: center;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p {
+      font-size: 20px;
+      opacity: 0.95;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #667eea;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #0f4fdc;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+      border-color: #667eea;
+    }
+
+    .feature-icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+      color: #667eea;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f4fdc;
+      margin-bottom: 15px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Benefits Section */
+    .benefits {
+      background: #f8f9fa;
+      padding: 80px 40px;
+    }
+
+    .benefits-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .benefit-item {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .benefit-item h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f4fdc;
+      margin-bottom: 10px;
+    }
+
+    .benefit-item p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Stats Section */
+    .stats {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 60px 40px;
+    }
+
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .stat-item p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 80px 40px;
+      text-align: center;
+      background: white;
+    }
+
+    .cta-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-content h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #0f4fdc;
+      margin-bottom: 20px;
+    }
+
+    .cta-content p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: white;
+      padding: 40px;
+      text-align: center;
+      font-size: 14px;
+      border-top: 1px solid #333;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+
+    /* ---- Employer Submissions Panel ---- */
+    .submissions {
+      padding: 48px 32px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .sub-header h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f4fdc;
+      margin: 0;
+    }
+    .sub-badge {
+      background: #f0a13b;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .sub-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .sub-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .sub-meta {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .sub-desc {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .sub-skills { margin-bottom: 12px; }
+    .sub-skill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 2px 8px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .sub-status {
+      display: inline-block;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+    .sub-status.pending  { background: #fef3c7; color: #92400e; }
+    .sub-status.approved { background: #d1fae5; color: #065f46; }
+    .sub-status.declined { background: #fee2e2; color: #991b1b; }
+    .sub-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .sub-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: filter 180ms ease, transform 180ms ease;
+    }
+    .sub-btn:hover { filter: brightness(0.93); transform: translateY(-1px); }
+    .sub-btn.approve { background: #0f766e; color: #fff; }
+    .sub-btn.decline { background: #b42318; color: #fff; }
+    .sub-btn.undo    { background: #64748b; color: #fff; }
+    .sub-empty {
+      grid-column: 1/-1;
+      text-align: center;
+      color: #94a3b8;
+      padding: 40px 0;
+      font-size: 15px;
+    }
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .navbar-links {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .features {
+        padding: 60px 20px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .features-grid {
+        gap: 20px;
+      }
+
+      .benefits {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span>🛡️</span> Job Link Local Admin
+    </div>
+    <div class="navbar-links">
+      <a href="admin.php" class="btn btn-admin">Admin Panel</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Admin Control Center</h1>
+    <p>Manage your Job Link Local platform with powerful administrative tools and real-time insights</p>
+    <div class="hero-buttons">
+      <a href="admin.php" class="btn btn-primary">Access Admin Panel</a>
+      <a href="#features" class="btn btn-secondary">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Employer Submissions Panel -->
+  <section class="submissions" id="submissions">
+    <div class="sub-header">
+      <h2>&#128203; Employer Job Submissions</h2>
+      <span class="sub-badge" id="pendingCount">0 Pending</span>
+    </div>
+    <div id="submissionsGrid" class="sub-grid"></div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2 class="section-title">Admin Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Job Listings</h3>
+        <p>Create, publish, and manage job listings. Control positions available, job descriptions, and requirements.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>User Management</h3>
+        <p>Monitor and manage all job seekers and employers on the platform. View profiles and user activity.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>CV Review</h3>
+        <p>Review applicant CVs and profiles. Keep track of applications and make informed hiring decisions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Analytics Dashboard</h3>
+        <p>View comprehensive statistics including active users, job postings, applications, and platform performance.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏢</div>
+        <h3>Company Management</h3>
+        <p>Manage employer accounts and company profiles. Ensure compliance and quality control.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Security & Control</h3>
+        <p>Full control over platform security, admin accounts, and access permissions with session management.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits">
+    <div class="benefits-container">
+      <h2 class="section-title">Why Use Our Admin Panel?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <h4>✓ Quick Setup</h4>
+          <p>Get started in minutes with our intuitive admin interface. No technical knowledge required.</p>
+        </div>
+
+        <div class="benefit-item">
+          <h4>✓ Real-Time Updates</h4>
+          <p>See live data on platform activity, job applications, and user registrations as they happen.</p>
+        </div>
+
+        <div class="benefit-item">
+          <h4>✓ Easy Job Posting</h4>
+          <p>Post job listings in seconds with our streamlined form. Attract quality candidates instantly.</p>
+        </div>
+
+        <div class="benefit-item">
+          <h4>✓ Comprehensive Reports</h4>
+          <p>Generate detailed reports on platform performance, user engagement, and job posting metrics.</p>
+        </div>
+
+        <div class="benefit-item">
+          <h4>✓ Secure Access</h4>
+          <p>Protected login system with secure session management. Your data is safe and encrypted.</p>
+        </div>
+
+        <div class="benefit-item">
+          <h4>✓ 24/7 Support</h4>
+          <p>Manage your platform anytime, anywhere. Access the admin panel from any device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stat-item">
+        <h3>500+</h3>
+        <p>Job Listings</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>2,500+</h3>
+        <p>Active Users</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>1,200+</h3>
+        <p>Applications</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>98%</h3>
+        <p>Success Rate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-content">
+      <h2>Ready to Take Control?</h2>
+      <p>Access the admin panel now to start managing jobs, reviewing applications, and growing your platform. Sign up for an account or log in if you already have one.</p>
+      <a href="admin.php" class="btn btn-primary">Go to Admin Panel</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2024 Job Link Local. All rights reserved.</p>
+  </footer>
+  <script>
+    const KEY_JOBS = "employer_jobs";
+    const KEY_MSGS = "employer_admin_messages";
+
+    const getStore = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch (_) { return fallback; }
+    };
+    const setStore = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+    const formatDate = (iso) => new Date(iso).toLocaleString([], {
+      month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+
+    const grid = document.getElementById("submissionsGrid");
+    const badge = document.getElementById("pendingCount");
+
+    const actOnJob = (id, action) => {
+      const jobs = getStore(KEY_JOBS, []);
+      const idx = jobs.findIndex((j) => j.id === id);
+      if (idx === -1) return;
+
+      jobs[idx].status = action;
+      jobs[idx].reviewedAt = new Date().toISOString();
+      setStore(KEY_JOBS, jobs);
+
+      const msgs = getStore(KEY_MSGS, []);
+      const verb = action === "approved" ? "approved" : "declined";
+      msgs.push({
+        from: "admin",
+        subject: "Job Post " + (action.charAt(0).toUpperCase() + action.slice(1)) + ": " + jobs[idx].title,
+        body: "Admin has " + verb + " your job posting for \"" + jobs[idx].title + "\"." +
+              (action === "approved"
+                ? " It is now live and visible to applicants."
+                : " Please review and resubmit if needed."),
+        createdAt: new Date().toISOString(),
+        read: false
+      });
+      setStore(KEY_MSGS, msgs);
+
+      renderSubmissions();
+    };
+
+    const renderSubmissions = () => {
+      const jobs = getStore(KEY_JOBS, []);
+      const pending = jobs.filter((j) => (j.status || "pending") === "pending").length;
+      badge.textContent = pending + " Pending";
+      badge.style.background = pending > 0 ? "#f0a13b" : "#94a3b8";
+
+      grid.innerHTML = "";
+
+      if (!jobs.length) {
+        grid.innerHTML = "<p class='sub-empty'>No employer job submissions yet.</p>";
+        return;
+      }
+
+      jobs.slice().reverse().forEach((job) => {
+        const st = job.status || "pending";
+        const stLabel = st.charAt(0).toUpperCase() + st.slice(1);
+        const card = document.createElement("div");
+        card.className = "sub-card";
+        card.innerHTML =
+          "<h3>" + job.title + "</h3>" +
+          "<div class='sub-meta'>" + (job.location || "") + " | " + (job.type || "") + " | " + (job.salary || "") + "</div>" +
+          "<p class='sub-desc'>" + (job.description || "") + "</p>" +
+          "<div class='sub-skills'>" +
+            (job.skills || []).map((s) => "<span class='sub-skill'>" + s + "</span>").join("") +
+          "</div>" +
+          "<span class='sub-status " + st + "'>" + stLabel + "</span>" +
+          "<div class='sub-meta'>Submitted " + formatDate(job.createdAt) + (job.reviewedAt ? " &bull; Reviewed " + formatDate(job.reviewedAt) : "") + "</div>";
+
+        const actions = document.createElement("div");
+        actions.className = "sub-actions";
+        actions.style.marginTop = "12px";
+
+        if (st === "pending") {
+          const appBtn = document.createElement("button");
+          appBtn.className = "sub-btn approve";
+          appBtn.textContent = "Approve";
+          appBtn.addEventListener("click", () => actOnJob(job.id, "approved"));
+
+          const decBtn = document.createElement("button");
+          decBtn.className = "sub-btn decline";
+          decBtn.textContent = "Decline";
+          decBtn.addEventListener("click", () => actOnJob(job.id, "declined"));
+
+          actions.appendChild(appBtn);
+          actions.appendChild(decBtn);
+        } else {
+          const undoBtn = document.createElement("button");
+          undoBtn.className = "sub-btn undo";
+          undoBtn.textContent = "Reset to Pending";
+          undoBtn.addEventListener("click", () => actOnJob(job.id, "pending"));
+          actions.appendChild(undoBtn);
+        }
+
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    };
+
+    renderSubmissions();
+
+    // Live-refresh when employer posts in another tab
+    window.addEventListener("storage", (e) => {
+      if (e.key === KEY_JOBS) renderSubmissions();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login - Job Link Local</title>
+  <style>
+    /* Base */
+    body {
+      font-family: 'Open Sans', sans-serif, Arial, sans-serif;
+      background: #e9eef5;
+      margin: 0; padding:0;
+      color: #0f172a;
+    }
+    :root {
+      --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --primary: #1f4b99;
+      --primary-strong: #163976;
+      --primary-soft: #dce7f7;
+      --ink-1: #0f172a;
+      --ink-2: #334155;
+      --surface: #ffffff;
+      --surface-soft: #f4f7fb;
+      --border: #d7e0ec;
+      --hero-gradient: linear-gradient(120deg, #0f172a 0%, #1e3557 52%, #25467a 100%);
+      --panel-gradient: linear-gradient(135deg, #13233b 0%, #1f4b99 100%);
+      --card-gradient: linear-gradient(135deg, #1f4b99 0%, #2d5db0 100%);
+      --card-gradient-alt: linear-gradient(135deg, #0f766e 0%, #0f8f84 100%);
+      --landing-bg: radial-gradient(circle at 18% 14%, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0) 45%), radial-gradient(circle at 86% 82%, rgba(14, 116, 144, 0.18) 0%, rgba(14, 116, 144, 0) 42%), linear-gradient(135deg, #070f1f 0%, #0d1e39 48%, #183a75 100%);
+    }
+    a {
+      text-decoration: none;
+      color: var(--primary);
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 15px 30px;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.05);
+      user-select: none;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo .logo-job {
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #fff;
+      background: var(--primary-strong);
+      width: 38px;
+      height: 38px;
+      font-size: 14px;
+      line-height: 1;
+      border-radius: 7px;
+      margin-right: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 12px rgba(11, 58, 171, 0.22);
+    }
+    .admin-badge {
+      display: inline-block;
+      background: #163976;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Main content */
+    .main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 64px);
+      background: var(--hero-gradient);
+      color: white;
+      flex-wrap: wrap;
+      padding: 30px;
+    } 
+    .main > * {
+      box-sizing: border-box;
+    }
+
+    /* Login content */
+    .content {
+      max-width: 460px;
+      padding: 40px 36px;
+      background: rgba(255 255 255 / 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgb(2 6 23 / 0.35);
+      text-align: center;
+      margin: 0 auto;
+    }
+    .content h1 {
+      margin-top: 0;
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 900;
+      color: white;
+    }
+    .content h1 span {
+      color: #cbd5e1;
+    }
+    .admin-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .admin-header h1 {
+      margin: 0;
+      line-height: 1.1;
+    }
+    .admin-header ion-icon {
+      font-size: 30px;
+      color: #93c5fd;
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+
+    /* Login form */
+    .form {
+      max-width: 360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .form-slide-in {
+      animation: formSlideIn 420ms var(--smooth-ease);
+    }
+    @keyframes formSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .form h2 {
+      margin-top: 0;
+      font-weight: 700;
+      font-size: 24px;
+      margin-bottom: 32px;
+      color: #e2e8f0;
+    }
+    .form input {
+      width: min(100%, 320px);
+      display: block;
+      padding: 12px 16px;
+      font-size: 14px;
+      border-radius: 10px;
+      border: 1.7px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      margin-bottom: 26px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      outline-offset: 1px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form input:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+      background: white;
+      color: #222;
+    }
+    .btnn {
+      background: var(--primary);
+      border-radius: 10px;
+      border: none;
+      width: min(100%, 320px);
+      padding: 14px 0;
+      cursor: pointer;
+      font-weight: 700;
+      color: white;
+      font-size: 16px;
+      margin-bottom: 20px;
+      user-select: none;
+      transition: background-color 320ms var(--smooth-ease), transform 320ms var(--smooth-ease), box-shadow 320ms var(--smooth-ease);
+    }
+    .btnn:hover {
+      background: var(--primary-strong);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+    .btnn-secondary {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      margin-top: -6px;
+    }
+    .btnn-secondary:hover {
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      border-color: rgba(203, 213, 225, 0.8);
+      transform: translateY(-1px);
+    }
+    .btnn a {
+      color: white;
+      display: block;
+      width: 100%;
+      text-align: center;
+      user-select:none;
+      text-decoration:none;
+    }
+
+    .link {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .link a {
+      color: #93c5fd;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: #dc2626;
+      border-color: white;
+    }
+
+    .tab-btn:hover {
+      border-color: white;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Admin dashboard (hidden initially) */
+    #adminDashboard {
+      display: none;
+      background: #fff;
+      min-height: 100vh;
+      color: #222;
+      padding: 56px 40px;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    #adminDashboard h2 {
+      font-weight: 700;
+      font-size: 28px;
+      margin-bottom: 28px;
+      user-select: none;
+      color: #0f4fdc;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .dashboard-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+      box-shadow: 0 10px 20px rgba(15, 79, 220, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .dashboard-card h3 {
+      margin: 0 0 10px 0;
+      color: #0f4fdc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dashboard-card .stat {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0f4fdc;
+      margin: 15px 0;
+    }
+
+    .dashboard-section {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .admin-table thead {
+      background: #f8f9fa;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .admin-table th {
+      font-weight: 700;
+      color: #0f4fdc;
+    }
+
+    .admin-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .admin-btn {
+      background: #0f4fdc;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      margin-right: 10px;
+    }
+
+    .admin-btn:hover {
+      background: #0b3aab;
+    }
+
+    .admin-btn-danger {
+      background: #dc2626;
+    }
+
+    .admin-btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .logout-btn {
+      background: #dc2626;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #b91c1c;
+    }
+
+    .settings-btn {
+      background: #0f4fdc;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .settings-btn:hover {
+      background: #0b3aab;
+    }
+
+    .settings-btn .settings-arrow {
+      font-size: 14px;
+      transition: transform 0.26s ease;
+    }
+
+    .settings-btn.active .settings-arrow {
+      transform: rotate(180deg);
+    }
+
+    .settings-dropdown-wrap {
+      position: relative;
+    }
+
+    #settingsDropdownPanel {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(260px, calc(100vw - 32px));
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      padding: 10px;
+      z-index: 3200;
+      display: none;
+      animation: settingsDropdownIn 0.18s ease;
+    }
+
+    #settingsDropdownPanel::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      right: 20px;
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      border-left: 1px solid #cbd5e1;
+      transform: rotate(45deg);
+      border-top-left-radius: 2px;
+      pointer-events: none;
+    }
+
+    .settings-dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .settings-dropdown-item:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .settings-dropdown-item ion-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    @keyframes settingsDropdownIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert {
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .alert-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .alert-warning {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .alert-info {
+      background: #dbeafe;
+      color: #0c4a6e;
+      border: 1px solid #93c5fd;
+    }
+
+    /* Landing page styles */
+    #adminLanding {
+      background: var(--landing-bg);
+      min-height: 100vh;
+      color: white;
+      padding: 60px 30px;
+      text-align: center;
+    }
+
+    .landing-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .landing-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .landing-title {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 15px;
+      text-shadow: 0 8px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    .landing-subtitle {
+      font-size: 20px;
+      margin-bottom: 50px;
+      opacity: 0.98;
+      line-height: 1.6;
+      color: #dbeafe;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .feature-card {
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      transition: all 0.3s ease;
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feature-card:hover {
+      background: rgba(15, 23, 42, 0.62);
+      transform: translateY(-5px);
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.34);
+      border-color: rgba(191, 219, 254, 0.5);
+    }
+
+    .feature-card ion-icon {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 15px;
+      color: #bfdbfe;
+    }
+
+    .feature-card h3 {
+      margin: 15px 0 10px 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.95;
+      color: #dbeafe;
+    }
+
+    .landing-button {
+      background: #143160;
+      color: #f8fafc;
+      border: none;
+      padding: 16px 50px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 34px rgba(2, 6, 23, 0.3);
+      margin: 0 10px;
+    }
+
+    .landing-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.4);
+      background: #1c3f78;
+    }
+
+    .landing-button-secondary {
+      background: rgba(15, 23, 42, 0.28);
+      color: white;
+      border: 2px solid rgba(219, 234, 254, 0.82);
+    }
+
+    .landing-button-secondary:hover {
+      background: rgba(148, 163, 184, 0.24);
+    }
+
+    .button-group {
+      margin-top: 30px;
+    }
+
+    /* Admin Dashboard Landing */
+    .dashboard-landing {
+      background: linear-gradient(180deg, #f8fbff 0%, #f2f7ff 100%);
+      min-height: 100vh;
+      padding: 40px;
+      font-family: 'Open Sans', sans-serif;
+      color: var(--ink-1);
+      border: 1px solid #dbe8f8;
+      border-radius: 14px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .dashboard-header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dashboard-header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .admin-name {
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+
+    .dashboard-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .action-card {
+      background: var(--card-gradient);
+      border-radius: 12px;
+      padding: 30px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(31, 75, 153, 0.2);
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 26px rgba(31, 75, 153, 0.35);
+    }
+
+    .action-card.upload {
+      background: var(--card-gradient);
+    }
+
+    .action-card.review {
+      background: var(--card-gradient-alt);
+    }
+
+    .action-card ion-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .action-card h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 15px 0;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(2, 6, 23, 0.42);
+    }
+
+    .action-card p {
+      font-size: 15px;
+      opacity: 1;
+      margin: 10px 0 0 0;
+      color: #e2e8f0;
+      text-shadow: 0 1px 5px rgba(2, 6, 23, 0.35);
+    }
+
+    .action-card.upload h2,
+    .action-card.review h2 {
+      font-size: 26px;
+      letter-spacing: 0.2px;
+    }
+
+    .action-card.upload p,
+    .action-card.review p {
+      font-weight: 600;
+    }
+
+    /* Upload Job Form */
+    .upload-job-section,
+    .review-cv-section {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .upload-job-section.active,
+    .review-cv-section.active {
+      display: block;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f2f66;
+      margin: 0 0 20px 0;
+      gap: 12px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .section-title ion-icon {
+      font-size: 34px;
+      color: #1d4ed8;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      transition: border 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #0f4fdc;
+      box-shadow: 0 0 0 3px rgba(15, 79, 220, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .submit-btn {
+      background: var(--card-gradient);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(31, 75, 153, 0.28);
+    }
+
+    .cancel-btn {
+      background: #d9e3f0;
+      color: #1e293b;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+
+    .cancel-btn:hover {
+      background: #c8d5e7;
+    }
+
+    /* CV Review Section */
+    .cv-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .cv-card {
+      background: #f8f9fa;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .cv-card:hover {
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-color: #0f4fdc;
+    }
+
+    .cv-card h3 {
+      margin: 0 0 8px 0;
+      color: #0f4fdc;
+      font-size: 16px;
+    }
+
+    .cv-card p {
+      margin: 8px 0;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .cv-card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .cv-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cv-btn-view {
+      background: #0f4fdc;
+      color: white;
+    }
+
+    .cv-btn-view:hover {
+      background: #0d3fa3;
+    }
+
+    .cv-btn-reject {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .cv-btn-reject:hover {
+      background: #fca5a5;
+    }
+
+    .cv-upload {
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .cv-upload:hover {
+      border-color: #0f4fdc;
+      background: rgba(15, 79, 220, 0.05);
+    }
+
+    .cv-upload ion-icon {
+      font-size: 48px;
+      color: #0f4fdc;
+      margin-bottom: 10px;
+    }
+
+    /* System Settings polish */
+    #systemSettingsSection {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      transform-origin: top center;
+    }
+
+    #systemSettingsSection::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%);
+    }
+
+    #systemSettingsSection .form-group {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      transition: box-shadow 0.28s ease, transform 0.28s ease, border-color 0.28s ease;
+    }
+
+    #systemSettingsSection .form-group:hover {
+      border-color: #bfdbfe;
+      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.08);
+      transform: translateY(-1px);
+    }
+
+    #systemSettingsSection .quick-actions-container .action-button {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    #systemSettingsSection .quick-actions-container .action-button:hover {
+      filter: saturate(1.05);
+      box-shadow: 0 12px 24px rgba(30, 64, 175, 0.18);
+      transform: translateY(-3px);
+    }
+
+    .settings-enter {
+      animation: settingsPanelIn 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .settings-leave {
+      animation: settingsPanelOut 0.3s ease forwards;
+    }
+
+    @keyframes settingsPanelIn {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes settingsPanelOut {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.99);
+      }
+    }
+
+    /* Dashboard Landing Page Styles */
+    .dashboard-landing {
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-section {
+      margin-bottom: 40px;
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #0b1220 0%, #172554 58%, #1e3a8a 100%);
+      color: #f8fafc;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(167, 185, 210, 0.4);
+      box-shadow: 0 16px 38px rgba(12, 27, 51, 0.35);
+    }
+
+    .welcome-card h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 15px 0;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .welcome-card p {
+      font-size: 16px;
+      opacity: 1;
+      margin: 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #dbeafe;
+    }
+
+    .stats-section {
+      margin-bottom: 50px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+      border-color: #b8cae4;
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .stat-content {
+      flex: 1;
+    }
+
+    .stat-content h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 5px 0;
+    }
+
+    .stat-label {
+      margin: 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .actions-section {
+      margin-bottom: 50px;
+    }
+
+    .quick-actions-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .action-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      gap: 12px;
+    }
+
+    .action-button ion-icon {
+      font-size: 32px;
+    }
+
+    .action-button.primary {
+      background: var(--card-gradient);
+      color: white;
+    }
+
+    .action-button.primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(31, 75, 153, 0.32);
+    }
+
+    .action-button.secondary {
+      background: var(--card-gradient-alt);
+      color: white;
+    }
+
+    .action-button.secondary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(15, 143, 132, 0.3);
+    }
+
+    .action-button.tertiary {
+      background: #1e3a8a;
+      color: #f8fafc;
+    }
+
+    .action-button.tertiary:hover {
+      background: #1e40af;
+      transform: translateY(-5px);
+    }
+
+    .action-button.quaternary {
+      background: #0f766e;
+      color: #f8fafc;
+    }
+
+    .action-button.quaternary:hover {
+      background: #0f8f84;
+      transform: translateY(-5px);
+    }
+
+    .recent-activity-section {
+      margin-bottom: 50px;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .activity-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+    }
+
+    .activity-item:hover {
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+    }
+
+    .activity-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .activity-content {
+      flex: 1;
+    }
+
+    .activity-title {
+      margin: 0 0 5px 0;
+      font-weight: 600;
+      color: #222;
+      font-size: 15px;
+    }
+
+    .activity-desc {
+      margin: 0 0 8px 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .activity-time {
+      margin: 0;
+      font-size: 12px;
+      color: #999;
+    }
+
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+      .main {
+        flex-direction: column;
+        min-height: auto;
+        padding: 40px 20px;
+      }
+      .content {
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .landing-title {
+        font-size: 32px;
+      }
+      .landing-subtitle {
+        font-size: 16px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Message notification */
+    .message {
+      animation: slideInRight 0.5s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="navbar">
+    <div class="icon">
+      <h2 class="logo"><span class="logo-job">Job</span> Link Local <span class="admin-badge">ADMIN</span></h2>
+    </div>
+    <div id="adminNav" style="display: none;"></div>
+  </div>
+
+  <!-- Admin Landing Page -->
+  <div id="adminLanding">
+    <div class="landing-container">
+      <div class="landing-icon">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </div>
+
+      <h1 class="landing-title">Job Link Local</h1>
+      <p class="landing-subtitle">Manage your Job Link Local platform efficiently with powerful administrative tools</p>
+
+      <div class="button-group">
+        <button class="landing-button" onclick="goToAdminLogin()">Admin Login</button>
+        <button class="landing-button landing-button-secondary" onclick="goToMainSite()">Back to Main Site</button>
+      </div>
+
+      <p style="margin-top: 50px; opacity: 0.8; font-size: 14px;">
+        <ion-icon name="lock-closed-outline" style="vertical-align: middle; margin-right: 4px;"></ion-icon>
+        Authorized personnel only. All access is logged and monitored.
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin Welcome Page (for newly created accounts) -->
+  <div class="main" id="welcomePage" style="display: none; background: linear-gradient(135deg, #0f203c 0%, #1e3a8a 60%, #2563eb 100%);" role="main" aria-label="Admin welcome page">
+    <div class="content">
+      <div style="text-align: center; color: white;">
+        <div style="font-size: 72px; margin-bottom: 20px;">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+        </div>
+        <h1 style="font-size: 36px; font-weight: 700; margin: 20px 0; color: white;">Welcome to Admin Panel!</h1>
+        <p style="font-size: 18px; margin: 20px 0; opacity: 0.95;">Your account has been created successfully</p>
+        
+        <div style="background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 12px; margin: 40px 0; max-width: 450px; margin-left: auto; margin-right: auto;">
+          <h2 style="margin-top: 0; color: white; font-size: 20px;">What you can do:</h2>
+          <div style="text-align: left; color: white;">
+            <div style="display: flex; align-items: center; margin: 15px 0; font-size: 15px;">
+              <ion-icon name="cloud-upload-outline" style="font-size: 24px; margin-right: 12px;"></ion-icon>
+              <span>Upload and manage job listings</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 15px 0; font-size: 15px;">
+              <ion-icon name="document-text-outline" style="font-size: 24px; margin-right: 12px;"></ion-icon>
+              <span>Review applicant CVs and profiles</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 15px 0; font-size: 15px;">
+              <ion-icon name="people-outline" style="font-size: 24px; margin-right: 12px;"></ion-icon>
+              <span>Manage users and applications</span>
+            </div>
+            <div style="display: flex; align-items: center; margin: 15px 0; font-size: 15px;">
+              <ion-icon name="stats-chart-outline" style="font-size: 24px; margin-right: 12px;"></ion-icon>
+              <span>View platform statistics</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+          <button class="landing-button" onclick="goToAdminDashboard()" style="background: white; color: #667eea; margin-bottom: 15px; width: 100%; max-width: 300px;">
+            Go to Dashboard
+          </button>
+          <p style="margin-top: 15px; opacity: 0.8; font-size: 14px;">
+            You're all set! Click the button above to start managing the platform.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Page -->
+  <div class="main" id="loginPage" role="main" aria-label="Admin login page">
+    <div class="content">
+      <div class="admin-header">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <h1>Admin Access</h1>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="tab-buttons">
+      </div>
+
+      <!-- Login Form -->
+      <div class="form form-slide-in" id="loginForm" aria-label="Admin login form">
+        <input type="text" id="adminUsername" name="username" placeholder="Enter Admin Email" aria-required="true" />
+        <input type="password" id="adminPassword" name="password" placeholder="Enter Admin Password" aria-required="true" />
+        <button id="adminLoginBtn" class="btnn" aria-label="Log in to admin panel">Login</button>
+
+        <p class="link" style="margin-top: 30px; color: #94a3b8; font-size: 12px;">
+          <ion-icon name="information-circle-outline" style="vertical-align: middle; margin-right: 4px;"></ion-icon>
+          Authorized personnel only. Unauthorized access attempts are logged.
+        </p>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Landing -->
+  <div id="adminDashboard" role="main" aria-label="Admin dashboard">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="admin-name" id="adminDisplayName">Welcome, Administrator</p>
+      </div>
+      <div class="dashboard-header-actions">
+        <div class="settings-dropdown-wrap">
+          <button id="settingsToggleBtn" class="settings-btn" onclick="toggleSettingsDropdown(event)">
+            Settings
+            <ion-icon class="settings-arrow" name="chevron-down-outline"></ion-icon>
+          </button>
+          <div id="settingsDropdownPanel" aria-label="Settings menu">
+            <button type="button" class="settings-dropdown-item" onclick="openSettingsFromDropdown()">
+              <ion-icon name="person-add-outline"></ion-icon>
+              <span>Add New Admin</span>
+            </button>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alertContainer"></div>
+
+    <!-- Dashboard Landing Page Section -->
+    <div id="dashboardLanding" class="dashboard-landing">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <div class="welcome-card">
+          <h2>Welcome to the Admin Dashboard</h2>
+          <p>Manage your job platform efficiently with comprehensive tools and real-time insights</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-section">
+        <h3 style="color: #1d4ed8; margin-bottom: 20px; font-size: 20px;">Platform Overview</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #dbeafe; color: #1e3a8a;">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+            <div class="stat-content">
+              <h4>Active Job Listings</h4>
+              <div class="stat-number" id="activeJobs">2,184</div>
+              <p class="stat-label">Jobs posted</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #dbeafe; color: #1d4ed8;">
+              <ion-icon name="people-outline"></ion-icon>
+            </div>
+            <div class="stat-content">
+              <h4>Total Users</h4>
+              <div class="stat-number" id="totalUsers">1,256</div>
+              <p class="stat-label">Registered users</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #dbeafe; color: #1e40af;">
+              <ion-icon name="document-text-outline"></ion-icon>
+            </div>
+            <div class="stat-content">
+              <h4>Applications</h4>
+              <div class="stat-number" id="applications">458</div>
+              <p class="stat-label">Pending review</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: #dbeafe; color: #1e3a8a;">
+              <ion-icon name="business-outline"></ion-icon>
+            </div>
+            <div class="stat-content">
+              <h4>Employers</h4>
+              <div class="stat-number" id="employers">326</div>
+              <p class="stat-label">Active companies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="actions-section">
+        <h3 style="color: #1d4ed8; margin-bottom: 20px; font-size: 20px;">Quick Actions</h3>
+        <div class="quick-actions-container">
+          <button class="action-button primary" onclick="openUploadJobForm()">
+            <ion-icon name="cloud-upload-outline"></ion-icon>
+            <span>Post New Job</span>
+          </button>
+          <button class="action-button secondary" onclick="openReviewCVForm()">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span>Review CVs</span>
+          </button>
+          <button class="action-button tertiary" onclick="viewReports()">
+            <ion-icon name="stats-chart-outline"></ion-icon>
+            <span>View Reports</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="recent-activity-section">
+        <h3 style="color: #1d4ed8; margin-bottom: 20px; font-size: 20px;">Recent Activity</h3>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-icon" style="background: #dbeafe; color: #1e3a8a;">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+            <div class="activity-content">
+              <p class="activity-title">New job posted</p>
+              <p class="activity-desc">Senior Developer - Tech Company</p>
+              <p class="activity-time">2 hours ago</p>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon" style="background: #dbeafe; color: #1d4ed8;">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            </div>
+            <div class="activity-content">
+              <p class="activity-title">New application</p>
+              <p class="activity-desc">John Doe applied to Marketing Manager</p>
+              <p class="activity-time">4 hours ago</p>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon" style="background: #dbeafe; color: #1e3a8a;">
+              <ion-icon name="person-add-outline"></ion-icon>
+            </div>
+            <div class="activity-content">
+              <p class="activity-title">New user registered</p>
+              <p class="activity-desc">Jane Smith joined as job seeker</p>
+              <p class="activity-time">6 hours ago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Actions (Grid Layout) -->
+    <div class="dashboard-actions" id="actionCardsContainer" style="display: none;">
+      <!-- Upload Job Card -->
+      <div class="action-card upload" onclick="openUploadJobForm()">
+        <ion-icon name="cloud-upload-outline"></ion-icon>
+        <h2>Upload Job Listing</h2>
+        <p>Post new job opportunities for job seekers</p>
+      </div>
+
+      <!-- Review CVs Card -->
+      <div class="action-card review" onclick="openReviewCVForm()">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <h2>Review Applicant CVs</h2>
+        <p>Review and manage job applicant profiles</p>
+      </div>
+
+    </div>
+
+    <!-- Upload Job Section -->
+    <div class="upload-job-section" id="uploadJobSection">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="section-title">
+          <ion-icon name="cloud-upload-outline"></ion-icon> Upload Job Listing
+        </h3>
+        <button class="cancel-btn" onclick="closeUploadJobForm()">Close</button>
+      </div>
+
+      <form id="jobUploadForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jobTitle">Job Title *</label>
+            <input type="text" id="jobTitle" placeholder="e.g., Software Developer" required />
+          </div>
+          <div class="form-group">
+            <label for="jobCompany">Company Name *</label>
+            <input type="text" id="jobCompany" placeholder="e.g., Tech Company Inc." required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jobCategory">Job Category *</label>
+            <select id="jobCategory" required>
+              <option value="">Select a category</option>
+              <option value="IT">Information Technology</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Education">Education</option>
+              <option value="Finance">Finance</option>
+              <option value="Manufacturing">Manufacturing</option>
+              <option value="Retail">Retail & Sales</option>
+              <option value="Hospitality">Hospitality</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobPositions">Number of Positions *</label>
+            <input type="number" id="jobPositions" placeholder="1" min="1" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jobSalary">Salary Range (Optional)</label>
+            <input type="text" id="jobSalary" placeholder="e.g., ₱15,000 - ₱25,000" />
+          </div>
+          <div class="form-group">
+            <label for="jobLocation">Location *</label>
+            <input type="text" id="jobLocation" placeholder="e.g., Olongapo City" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="jobDescription">Job Description *</label>
+          <textarea id="jobDescription" placeholder="Describe the job role, responsibilities, and requirements..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="jobRequirements">Requirements *</label>
+          <textarea id="jobRequirements" placeholder="List key requirements and qualifications..." required></textarea>
+        </div>
+
+        <div style="display: flex;">
+          <button type="submit" class="submit-btn">Publish Job Listing</button>
+          <button type="button" class="cancel-btn" onclick="closeUploadJobForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Review CVs Section -->
+    <div class="review-cv-section" id="reviewCVSection">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="section-title">
+          <ion-icon name="document-text-outline"></ion-icon> Review Applicant CVs
+        </h3>
+        <button class="cancel-btn" onclick="closeReviewCVForm()">Close</button>
+      </div>
+
+      <div class="cv-list" id="cvList">
+        <div style="text-align: center; color: #999; padding: 40px; grid-column: 1 / -1;">
+          <ion-icon name="document-text-outline" style="font-size: 64px; margin-bottom: 15px; color: #ccc;"></ion-icon>
+          <p>No applications received yet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Management Section -->
+    <div class="review-cv-section" id="userManagementSection">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="section-title">
+          <ion-icon name="people-outline"></ion-icon> Manage Users
+        </h3>
+        <button class="cancel-btn" onclick="closeUserManagement()">Close</button>
+      </div>
+
+      <div class="cv-list" id="userManagementList">
+        <div style="text-align: center; color: #999; padding: 40px; grid-column: 1 / -1;">
+          <ion-icon name="people-outline" style="font-size: 64px; margin-bottom: 15px; color: #ccc;"></ion-icon>
+          <p>No registered users found</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Settings Section -->
+    <div class="review-cv-section" id="systemSettingsSection">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="section-title">
+          <ion-icon name="settings-outline"></ion-icon> System Settings & Admin Registration
+        </h3>
+        <button class="cancel-btn" onclick="closeSystemSettings()">Close</button>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 28px;">
+        <h4 style="margin: 0 0 12px 0; color: #1d4ed8;">Register New Admin</h4>
+        <p style="margin: 0 0 18px 0; color: #64748b; font-size: 14px;">Create a new admin account for trusted staff.</p>
+
+        <form id="adminRegisterForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newAdminFullname">Full Name *</label>
+              <input type="text" id="newAdminFullname" placeholder="e.g., Maria Santos" required />
+            </div>
+            <div class="form-group">
+              <label for="newAdminEmail">Email *</label>
+              <input type="email" id="newAdminEmail" placeholder="e.g., maria@joblinklocal.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newAdminUsername">Username *</label>
+              <input type="text" id="newAdminUsername" placeholder="Create admin username" required />
+            </div>
+            <div class="form-group">
+              <label for="newAdminPassword">Password *</label>
+              <input type="password" id="newAdminPassword" placeholder="Minimum 6 characters" required />
+            </div>
+            <div class="form-group">
+              <label for="newAdminConfirmPassword">Confirm Password *</label>
+              <input type="password" id="newAdminConfirmPassword" placeholder="Re-enter password" required />
+            </div>
+          </div>
+
+          <div style="display: flex;">
+            <button type="submit" class="submit-btn">Register Admin</button>
+            <button type="button" class="cancel-btn" onclick="resetAdminRegisterForm()">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="form-group">
+        <h4 style="margin: 0 0 12px 0; color: #1d4ed8;">Function Shortcuts</h4>
+        <p style="margin: 0 0 18px 0; color: #64748b; font-size: 14px;">Open any admin function quickly from settings.</p>
+        <div class="quick-actions-container">
+          <button class="action-button primary" type="button" onclick="openUploadJobForm()">
+            <ion-icon name="cloud-upload-outline"></ion-icon>
+            <span>Job Control</span>
+          </button>
+          <button class="action-button secondary" type="button" onclick="openReviewCVForm()">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span>Review CVs</span>
+          </button>
+          <button class="action-button tertiary" type="button" onclick="manageUsers()">
+            <ion-icon name="people-outline"></ion-icon>
+            <span>User Management</span>
+          </button>
+          <button class="action-button quaternary" type="button" onclick="viewReports()">
+            <ion-icon name="stats-chart-outline"></ion-icon>
+            <span>Analytics / Reports</span>
+          </button>
+          <button class="action-button tertiary" type="button" onclick="showAlert('Security Center loaded. Monitor access and audit activity from admin reports.', 'info')">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <span>Security</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Stats Section (Optional - shown after closing main actions) -->
+    <div id="dashboardStats" style="display: none;">
+      <h2 style="margin-top: 30px; color: #0f4fdc;">Platform Statistics</h2>
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3><ion-icon name="people-outline" style="color: #0f4fdc;"></ion-icon> Total Users</h3>
+          <div class="stat" id="reportTotalUsers">0</div>
+          <p style="margin: 0; color: #666; font-size: 14px;">Active users</p>
+        </div>
+        <div class="dashboard-card">
+          <h3><ion-icon name="briefcase-outline" style="color: #0f4fdc;"></ion-icon> Total Jobs</h3>
+          <div class="stat" id="reportTotalJobs">0</div>
+          <p style="margin: 0; color: #666; font-size: 14px;">Job listings</p>
+        </div>
+        <div class="dashboard-card">
+          <h3><ion-icon name="business-outline" style="color: #0f4fdc;"></ion-icon> Total Companies</h3>
+          <div class="stat" id="reportTotalCompanies">0</div>
+          <p style="margin: 0; color: #666; font-size: 14px;">Employers</p>
+        </div>
+        <div class="dashboard-card">
+          <h3><ion-icon name="stats-chart-outline" style="color: #0f4fdc;"></ion-icon> Applications</h3>
+          <div class="stat" id="reportTotalApplications">0</div>
+          <p style="margin: 0; color: #666; font-size: 14px;">Submissions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+  <script>
+    const PENDING_ADMIN_ACTION_KEY = 'pendingAdminAction';
+    const LOCAL_ADMIN_ACCOUNTS_KEY = 'localAdminAccounts';
+
+    // Check if admin is logged in on page load
+    function checkAdminLogin() {
+      const adminToken = localStorage.getItem('adminToken');
+      if (adminToken) {
+        showAdminLandingPage();
+      } else {
+        showAdminLanding();
+      }
+    }
+
+    // Show admin landing page (before login)
+    function showAdminLanding() {
+      document.getElementById('adminLanding').style.display = 'block';
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('adminNav').style.display = 'none';
+
+      const welcomePage = document.getElementById('welcomePage');
+      if (welcomePage) welcomePage.style.display = 'none';
+
+      const uploadSection = document.getElementById('uploadJobSection');
+      const reviewSection = document.getElementById('reviewCVSection');
+      const userSection = document.getElementById('userManagementSection');
+      const settingsSection = document.getElementById('systemSettingsSection');
+      const statsSection = document.getElementById('dashboardStats');
+
+      if (uploadSection) uploadSection.classList.remove('active');
+      if (reviewSection) reviewSection.classList.remove('active');
+      if (userSection) userSection.classList.remove('active');
+      if (settingsSection) settingsSection.classList.remove('active');
+      if (statsSection) statsSection.style.display = 'none';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Show admin landing page after login
+    function showAdminLandingPage() {
+      try {
+        document.getElementById('adminLanding').style.display = 'none';
+      } catch(e) { console.error('Error hiding adminLanding:', e); }
+      
+      try {
+        document.getElementById('loginPage').style.display = 'none';
+      } catch(e) { console.error('Error hiding loginPage:', e); }
+      
+      try {
+        document.getElementById('adminDashboard').style.display = 'block';
+      } catch(e) { console.error('Error showing adminDashboard:', e); }
+      
+      try {
+        document.getElementById('adminNav').style.display = 'block';
+      } catch(e) { console.error('Error showing adminNav:', e); }
+      
+      try {
+        const dashboardLanding = document.getElementById('dashboardLanding');
+        if (dashboardLanding) dashboardLanding.style.display = 'block';
+      } catch(e) { console.error('Error hiding dashboardLanding:', e); }
+
+      try {
+        const dashboardStats = document.getElementById('dashboardStats');
+        if (dashboardStats) dashboardStats.style.display = 'none';
+      } catch(e) { console.error('Error showing dashboardStats:', e); }
+
+      try {
+        const actionCardsContainer = document.getElementById('actionCardsContainer');
+        if (actionCardsContainer) actionCardsContainer.style.display = 'none';
+      } catch(e) { console.error('Error showing actionCardsContainer:', e); }
+      
+      try {
+        const uploadSection = document.getElementById('uploadJobSection');
+        if (uploadSection) uploadSection.classList.remove('active');
+      } catch(e) { console.error('Error with uploadSection:', e); }
+      
+      try {
+        const reviewSection = document.getElementById('reviewCVSection');
+        if (reviewSection) reviewSection.classList.remove('active');
+      } catch(e) { console.error('Error with reviewSection:', e); }
+      
+      try {
+        if (typeof updateAdminDisplayName === 'function') updateAdminDisplayName();
+      } catch(e) { console.error('Error calling updateAdminDisplayName:', e); }
+      
+      try {
+        if (typeof loadStoredJobs === 'function') loadStoredJobs();
+      } catch(e) { console.error('Error calling loadStoredJobs:', e); }
+      
+      try {
+        if (typeof loadStoredCVs === 'function') loadStoredCVs();
+      } catch(e) { console.error('Error calling loadStoredCVs:', e); }
+
+      try {
+        if (typeof loadDashboardData === 'function') loadDashboardData();
+      } catch(e) { console.error('Error calling loadDashboardData:', e); }
+
+      try {
+        if (typeof refreshLandingStats === 'function') refreshLandingStats();
+      } catch(e) { console.error('Error calling refreshLandingStats:', e); }
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Go to admin login form
+    function goToAdminLogin() {
+      document.getElementById('adminLanding').style.display = 'none';
+      document.getElementById('loginPage').style.display = 'flex';
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('adminNav').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('adminUsername').focus();
+      }, 300);
+    }
+
+    // Go back to main site
+    function goToMainSite() {
+      window.location.href = 'index.html';
+    }
+
+    // Show admin welcome page (for newly created accounts)
+    function showAdminWelcomePage() {
+      document.getElementById('adminLanding').style.display = 'none';
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('welcomePage').style.display = 'flex';
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('adminNav').style.display = 'block';
+      updateAdminDisplayName();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Go to admin dashboard from welcome page
+    function goToAdminDashboard() {
+      document.getElementById('welcomePage').style.display = 'none';
+      showAdminLandingPage();
+    }
+
+    // Admin login functionality
+    function setupLoginListener() {
+      const loginBtn = document.getElementById('adminLoginBtn');
+      const passwordInput = document.getElementById('adminPassword');
+      const usernameInput = document.getElementById('adminUsername');
+
+      const tryLocalLogin = (username, password, showLocalMessage) => {
+        const localAccounts = loadAdminAccounts();
+        const match = localAccounts.find((account) => {
+          if (!account || !account.username) return false;
+          if (account.username !== username) return false;
+          if (account.password) {
+            return account.password === password;
+          }
+          return username === 'admin123' && password === '123';
+        });
+
+        if (!match) {
+          showAlert('Warning: Invalid admin email or password.', 'warning');
+          return false;
+        }
+
+        const token = btoa(username + ':' + Date.now());
+        localStorage.setItem('adminToken', token);
+        localStorage.setItem('adminUsername', username);
+        showAlert(showLocalMessage ? 'Admin login successful! (local mode)' : 'Admin login successful!', 'success');
+        setTimeout(() => {
+          showAdminLandingPage();
+          executePendingAdminAction();
+        }, 300);
+        return true;
+      };
+
+      const handleLogin = function(e) {
+        if (e) e.preventDefault();
+
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!username || !password) {
+          showAlert('Please enter both email and password.', 'error');
+          return;
+        }
+
+        if (window.location.protocol === 'file:') {
+          tryLocalLogin(username, password, true);
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append('action', 'login');
+        formData.append('username', username);
+        formData.append('password', password);
+
+        fetch('admin.php', {
+          method: 'POST',
+          body: formData
+        })
+        .then(async (response) => {
+          const raw = await response.text();
+          try {
+            return JSON.parse(raw);
+          } catch (_) {
+            throw new Error('NON_JSON_LOGIN_RESPONSE');
+          }
+        })
+        .then(data => {
+          if (!data.success) {
+            showAlert(data.message || 'Warning: Invalid admin email or password.', 'warning');
+            return;
+          }
+
+          const token = btoa(username + ':' + Date.now());
+          localStorage.setItem('adminToken', token);
+          localStorage.setItem('adminUsername', username);
+
+          showAlert('Admin login successful!', 'success');
+          setTimeout(() => {
+            showAdminLandingPage();
+            executePendingAdminAction();
+          }, 300);
+        })
+        .catch((error) => {
+          if (error && error.message === 'NON_JSON_LOGIN_RESPONSE') {
+            const didLocalLogin = tryLocalLogin(username, password, true);
+            if (didLocalLogin) {
+              return;
+            }
+          }
+          showAlert('Unable to connect to admin server.', 'error');
+        });
+      };
+
+      if (loginBtn) {
+        loginBtn.addEventListener('click', handleLogin, false);
+      }
+
+      if (passwordInput) {
+        passwordInput.addEventListener('keypress', function(event) {
+          if (event.key === 'Enter') {
+            handleLogin(event);
+          }
+        });
+      }
+
+      if (usernameInput) {
+        usernameInput.addEventListener('keypress', function(event) {
+          if (event.key === 'Enter') {
+            handleLogin(event);
+          }
+        });
+      }
+    }
+    
+    // Setup login listener when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupLoginListener);
+    } else {
+      setupLoginListener();
+    }
+
+    // Show admin login form
+    function showAdminLogin() {
+      document.getElementById('adminLanding').style.display = 'none';
+      document.getElementById('loginPage').style.display = 'flex';
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('adminNav').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+
+    // Show admin dashboard
+    function showAdminDashboard() {
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'block';
+      document.getElementById('adminNav').style.display = 'block';
+      updateAdminDisplayName();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Admin logout
+    function adminLogout() {
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminUsername');
+      sessionStorage.removeItem(PENDING_ADMIN_ACTION_KEY);
+      showAlert('Logged out successfully.', 'success');
+      setTimeout(() => {
+        showAdminLanding();
+        // Clear form
+        document.getElementById('adminUsername').value = '';
+        document.getElementById('adminPassword').value = '';
+      }, 1000);
+    }
+
+    // Load dashboard data
+    function loadDashboardData() {
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+      const cvs = JSON.parse(localStorage.getItem('applicantCVs')) || [];
+
+      const companies = new Set(
+        jobs
+          .map((job) => (job.company || '').trim())
+          .filter(Boolean)
+      );
+
+      const reportTotalUsers = document.getElementById('reportTotalUsers');
+      const reportTotalJobs = document.getElementById('reportTotalJobs');
+      const reportTotalCompanies = document.getElementById('reportTotalCompanies');
+      const reportTotalApplications = document.getElementById('reportTotalApplications');
+
+      if (reportTotalUsers) reportTotalUsers.textContent = users.length;
+      if (reportTotalJobs) reportTotalJobs.textContent = jobs.length;
+      if (reportTotalCompanies) reportTotalCompanies.textContent = companies.size;
+      if (reportTotalApplications) reportTotalApplications.textContent = cvs.length;
+    }
+
+    // View user details
+    function viewUser(index) {
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const user = users[index];
+      if (!user) {
+        showAlert('User record not found.', 'error');
+        return;
+      }
+      showAlert(`User: ${user.name || 'No Name'} (${user.email || 'No Email'})`, 'info');
+    }
+
+    // Delete user
+    function deleteUser(index) {
+      if (confirm('Are you sure you want to delete this user?')) {
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        users.splice(index, 1);
+        localStorage.setItem('users', JSON.stringify(users));
+        showAlert('User deleted successfully.', 'success');
+        loadDashboardData();
+      }
+    }
+
+    // View job details
+    function viewJob(id) {
+      showAlert(`Viewing job #${id} details...`, 'info');
+    }
+
+    // Delete job
+    function deleteJob(id) {
+      if (confirm('Are you sure you want to delete this job listing?')) {
+        showAlert('Job listing deleted successfully.', 'success');
+        loadDashboardData();
+      }
+    }
+
+    // Utility: Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Quick Action Functions
+    function viewReports() {
+      showAdminLandingPage();
+      const dashboardLanding = document.getElementById('dashboardLanding');
+      const actionCardsContainer = document.getElementById('actionCardsContainer');
+      if (dashboardLanding) dashboardLanding.style.display = 'none';
+      if (actionCardsContainer) actionCardsContainer.style.display = 'grid';
+      closeUploadJobForm();
+      closeReviewCVForm();
+      closeUserManagement();
+      closeSystemSettings();
+      loadDashboardData();
+      const statsSection = document.getElementById('dashboardStats');
+      if (statsSection) {
+        statsSection.style.display = 'block';
+        window.scrollTo({ top: statsSection.offsetTop - 90, behavior: 'smooth' });
+      }
+      showAlert('Platform report updated.', 'success');
+    }
+
+    function manageUsers() {
+      showAdminLandingPage();
+      const dashboardLanding = document.getElementById('dashboardLanding');
+      const actionCardsContainer = document.getElementById('actionCardsContainer');
+      if (dashboardLanding) dashboardLanding.style.display = 'none';
+      if (actionCardsContainer) actionCardsContainer.style.display = 'grid';
+      closeUploadJobForm();
+      closeReviewCVForm();
+      closeSystemSettings();
+      const statsSection = document.getElementById('dashboardStats');
+      if (statsSection) statsSection.style.display = 'none';
+
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const userList = document.getElementById('userManagementList');
+      const userSection = document.getElementById('userManagementSection');
+
+      if (!userList || !userSection) return;
+
+      if (users.length === 0) {
+        userList.innerHTML = `
+          <div style="text-align: center; color: #999; padding: 40px; grid-column: 1 / -1;">
+            <ion-icon name="people-outline" style="font-size: 64px; margin-bottom: 15px; color: #ccc;"></ion-icon>
+            <p>No registered users found</p>
+          </div>
+        `;
+      } else {
+        userList.innerHTML = users.map((user, index) => `
+          <div class="cv-card">
+            <h3>${escapeHtml(user.name || 'No Name')}</h3>
+            <p><strong>Email:</strong> ${escapeHtml(user.email || 'No Email')}</p>
+            <p><strong>User ID:</strong> ${escapeHtml(String(user.id || 'N/A'))}</p>
+            <div class="cv-card-actions">
+              <button class="cv-btn cv-btn-view" onclick="viewUser(${index})">View</button>
+              <button class="cv-btn cv-btn-reject" onclick="deleteUser(${index})">Remove</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      userSection.classList.add('active');
+      window.scrollTo({ top: userSection.offsetTop - 90, behavior: 'smooth' });
+    }
+
+    function closeUserManagement() {
+      const userSection = document.getElementById('userManagementSection');
+      if (userSection) {
+        userSection.classList.remove('active');
+      }
+    }
+
+    function toggleSettingsDropdown(event) {
+      if (event) event.stopPropagation();
+
+      const dropdown = document.getElementById('settingsDropdownPanel');
+      const settingsBtn = document.getElementById('settingsToggleBtn');
+      if (!dropdown || !settingsBtn) return;
+
+      const isOpen = dropdown.style.display === 'block';
+      dropdown.style.display = isOpen ? 'none' : 'block';
+      settingsBtn.classList.toggle('active', !isOpen);
+    }
+
+    function closeSettingsDropdown() {
+      const dropdown = document.getElementById('settingsDropdownPanel');
+      const settingsBtn = document.getElementById('settingsToggleBtn');
+      if (dropdown) dropdown.style.display = 'none';
+      if (settingsBtn) settingsBtn.classList.remove('active');
+    }
+
+    function openSettingsFromDropdown() {
+      closeSettingsDropdown();
+      openSystemSettings();
+    }
+
+    function openSystemSettings() {
+      const settingsSection = document.getElementById('systemSettingsSection');
+      const dashboardLanding = document.getElementById('dashboardLanding');
+      const actionCardsContainer = document.getElementById('actionCardsContainer');
+
+      closeSettingsDropdown();
+
+      if (settingsSection && settingsSection.classList.contains('active')) {
+        closeSystemSettings();
+        return;
+      }
+
+      showAdminLandingPage();
+      closeUploadJobForm();
+      closeReviewCVForm();
+      closeUserManagement();
+      const statsSection = document.getElementById('dashboardStats');
+      if (statsSection) statsSection.style.display = 'none';
+      if (dashboardLanding) dashboardLanding.style.display = 'none';
+      if (actionCardsContainer) actionCardsContainer.style.display = 'grid';
+
+      if (settingsSection) {
+        settingsSection.classList.remove('settings-leave');
+        settingsSection.classList.add('active');
+        settingsSection.classList.add('settings-enter');
+        setTimeout(() => {
+          settingsSection.classList.remove('settings-enter');
+        }, 520);
+        window.scrollTo({ top: settingsSection.offsetTop - 90, behavior: 'smooth' });
+      }
+    }
+
+    function closeSystemSettings() {
+      const settingsSection = document.getElementById('systemSettingsSection');
+      if (settingsSection && settingsSection.classList.contains('active')) {
+        settingsSection.classList.remove('settings-enter');
+        settingsSection.classList.add('settings-leave');
+        setTimeout(() => {
+          settingsSection.classList.remove('active');
+          settingsSection.classList.remove('settings-leave');
+        }, 300);
+      }
+
+      closeSettingsDropdown();
+    }
+
+    function resetAdminRegisterForm() {
+      const form = document.getElementById('adminRegisterForm');
+      if (form) form.reset();
+    }
+
+    function registerNewAdmin(event) {
+      event.preventDefault();
+
+      const fullname = document.getElementById('newAdminFullname').value.trim();
+      const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+      const username = document.getElementById('newAdminUsername').value.trim();
+      const password = document.getElementById('newAdminPassword').value;
+      const confirmPassword = document.getElementById('newAdminConfirmPassword').value;
+
+      if (!fullname || !email || !username || !password || !confirmPassword) {
+        showAlert('Please complete all admin registration fields.', 'error');
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        showAlert('Please enter a valid admin email address.', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showAlert('Admin password must be at least 6 characters.', 'error');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showAlert('Passwords do not match.', 'error');
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        const localOnlyAdmins = JSON.parse(localStorage.getItem(LOCAL_ADMIN_ACCOUNTS_KEY)) || [];
+
+        const usernameExists = localOnlyAdmins.some((admin) => admin.username === username) || username === 'admin123';
+        if (usernameExists) {
+          showAlert('Username already exists.', 'error');
+          return;
+        }
+
+        const emailExists = localOnlyAdmins.some((admin) => (admin.email || '').toLowerCase() === email);
+        if (emailExists) {
+          showAlert('Email already exists.', 'error');
+          return;
+        }
+
+        localOnlyAdmins.push({
+          fullname,
+          email,
+          username,
+          password
+        });
+        localStorage.setItem(LOCAL_ADMIN_ACCOUNTS_KEY, JSON.stringify(localOnlyAdmins));
+
+        resetAdminRegisterForm();
+        showAlert('New admin account created successfully. (local mode)', 'success');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('action', 'addAdmin');
+      formData.append('fullName', fullname);
+      formData.append('email', email);
+      formData.append('newUsername', username);
+      formData.append('newPassword', password);
+      formData.append('confirmPassword', confirmPassword);
+
+      fetch('admin.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(async (response) => {
+        const raw = await response.text();
+        try {
+          return JSON.parse(raw);
+        } catch (_) {
+          throw new Error('NON_JSON_REGISTER_RESPONSE');
+        }
+      })
+      .then(data => {
+        if (!data.success) {
+          showAlert(data.message || 'Failed to create admin.', 'error');
+          return;
+        }
+
+        resetAdminRegisterForm();
+        showAlert(data.message || 'New admin account created successfully.', 'success');
+      })
+      .catch((error) => {
+        if (error && error.message === 'NON_JSON_REGISTER_RESPONSE') {
+          const localOnlyAdmins = JSON.parse(localStorage.getItem(LOCAL_ADMIN_ACCOUNTS_KEY)) || [];
+
+          const usernameExists = localOnlyAdmins.some((admin) => admin.username === username) || username === 'admin123';
+          if (usernameExists) {
+            showAlert('Username already exists.', 'error');
+            return;
+          }
+
+          const emailExists = localOnlyAdmins.some((admin) => (admin.email || '').toLowerCase() === email);
+          if (emailExists) {
+            showAlert('Email already exists.', 'error');
+            return;
+          }
+
+          localOnlyAdmins.push({
+            fullname,
+            email,
+            username,
+            password
+          });
+          localStorage.setItem(LOCAL_ADMIN_ACCOUNTS_KEY, JSON.stringify(localOnlyAdmins));
+          resetAdminRegisterForm();
+          showAlert('New admin account created successfully. (local mode)', 'success');
+          return;
+        }
+        showAlert('Unable to connect to admin server.', 'error');
+      });
+    }
+
+    function runAdminAction(action) {
+      if (action === 'users') {
+        manageUsers();
+      } else if (action === 'jobs') {
+        openUploadJobForm();
+      } else if (action === 'analytics' || action === 'reports') {
+        viewReports();
+      } else if (action === 'settings') {
+        openSystemSettings();
+      } else if (action === 'security') {
+        showAlert('Security Center loaded. Monitor access and audit activity from admin reports.', 'info');
+      }
+    }
+
+    function executePendingAdminAction() {
+      const pendingAction = sessionStorage.getItem(PENDING_ADMIN_ACTION_KEY);
+      if (!pendingAction) {
+        return;
+      }
+      sessionStorage.removeItem(PENDING_ADMIN_ACTION_KEY);
+      runAdminAction(pendingAction);
+    }
+
+    function handleControlCenterAction(action) {
+      const adminToken = localStorage.getItem('adminToken');
+      if (!adminToken) {
+        sessionStorage.setItem(PENDING_ADMIN_ACTION_KEY, action);
+        alert('Please log in to access this admin feature.');
+        goToAdminLogin();
+        return;
+      }
+
+      showAdminLandingPage();
+      runAdminAction(action);
+    }
+
+    // Show alert message
+    function showAlert(message, type) {
+      const alertContainer = document.getElementById('alertContainer');
+      if (!alertContainer) {
+        alert(message);
+        return;
+      }
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type}`;
+      alertDiv.textContent = message;
+      
+      alertContainer.appendChild(alertDiv);
+
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        alertDiv.remove();
+      }, 5000);
+    }
+
+    // Allow Enter key to submit login
+    const adminPasswordInput = document.getElementById('adminPassword');
+    if (adminPasswordInput) {
+      adminPasswordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          const loginBtn = document.getElementById('adminLoginBtn');
+          if (loginBtn) loginBtn.click();
+        }
+      });
+    }
+
+
+
+    // Tab switching functions
+    function switchToLogin() {
+      const loginForm = document.getElementById('loginForm');
+      const loginTabBtn = document.getElementById('loginTabBtn');
+      const adminUsername = document.getElementById('adminUsername');
+      if (loginForm) loginForm.style.display = 'block';
+      if (loginTabBtn) loginTabBtn.classList.add('active');
+      if (adminUsername) adminUsername.focus();
+    }
+
+
+
+    // Keep static profile mapping for UI-only fallback name display.
+    function loadAdminAccounts() {
+      const defaultAdmins = [
+        {
+          username: 'admin123',
+          fullname: 'System Administrator',
+          password: '123'
+        }
+      ];
+
+      const localOnlyAdmins = JSON.parse(localStorage.getItem(LOCAL_ADMIN_ACCOUNTS_KEY)) || [];
+      if (!Array.isArray(localOnlyAdmins) || localOnlyAdmins.length === 0) {
+        return defaultAdmins;
+      }
+
+      return defaultAdmins.concat(localOnlyAdmins);
+    }
+
+    // Admin signup handler
+
+
+    // Initialize on page load
+    window.addEventListener('load', () => {
+      checkAdminLogin();
+      loadStoredJobs();
+      loadStoredCVs();
+      const adminRegisterForm = document.getElementById('adminRegisterForm');
+      if (adminRegisterForm) {
+        adminRegisterForm.addEventListener('submit', registerNewAdmin);
+      }
+
+      document.addEventListener('click', (event) => {
+        const dropdown = document.getElementById('settingsDropdownPanel');
+        const settingsBtn = document.getElementById('settingsToggleBtn');
+        if (!dropdown || !settingsBtn) return;
+
+        if (dropdown.style.display === 'block' && !dropdown.contains(event.target) && !settingsBtn.contains(event.target)) {
+          closeSettingsDropdown();
+        }
+      });
+    });
+
+    // Open upload job form
+    function openUploadJobForm() {
+      const dashboardLanding = document.getElementById('dashboardLanding');
+      const actionCardsContainer = document.getElementById('actionCardsContainer');
+      if (dashboardLanding) dashboardLanding.style.display = 'none';
+      if (actionCardsContainer) actionCardsContainer.style.display = 'grid';
+      closeReviewCVForm();
+      closeUserManagement();
+      closeSystemSettings();
+      const statsSection = document.getElementById('dashboardStats');
+      if (statsSection) statsSection.style.display = 'none';
+      document.getElementById('uploadJobSection').classList.add('active');
+      window.scrollTo({ top: document.getElementById('uploadJobSection').offsetTop - 100, behavior: 'smooth' });
+    }
+    // Close upload job form
+    function closeUploadJobForm() {
+      document.getElementById('uploadJobSection').classList.remove('active');
+      document.getElementById('jobUploadForm').reset();
+    }
+
+    // Open review CV form
+    function openReviewCVForm() {
+      const dashboardLanding = document.getElementById('dashboardLanding');
+      const actionCardsContainer = document.getElementById('actionCardsContainer');
+      if (dashboardLanding) dashboardLanding.style.display = 'none';
+      if (actionCardsContainer) actionCardsContainer.style.display = 'grid';
+      closeUploadJobForm();
+      closeUserManagement();
+      closeSystemSettings();
+      const statsSection = document.getElementById('dashboardStats');
+      if (statsSection) statsSection.style.display = 'none';
+      document.getElementById('reviewCVSection').classList.add('active');
+      window.scrollTo({ top: document.getElementById('reviewCVSection').offsetTop - 100, behavior: 'smooth' });
+    }
+
+    // Close review CV form
+    function closeReviewCVForm() {
+      document.getElementById('reviewCVSection').classList.remove('active');
+    }
+
+    // Handle job upload form submission
+    document.addEventListener('DOMContentLoaded', () => {
+      const jobForm = document.getElementById('jobUploadForm');
+      if (jobForm) {
+        jobForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const job = {
+            id: 'JOB-' + Date.now(),
+            title: document.getElementById('jobTitle').value,
+            company: document.getElementById('jobCompany').value,
+            category: document.getElementById('jobCategory').value,
+            positions: document.getElementById('jobPositions').value,
+            salary: document.getElementById('jobSalary').value,
+            location: document.getElementById('jobLocation').value,
+            description: document.getElementById('jobDescription').value,
+            requirements: document.getElementById('jobRequirements').value,
+            status: 'Published',
+            postedDate: new Date().toISOString()
+          };
+
+          // Save to localStorage
+          let jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+          jobs.push(job);
+          localStorage.setItem('jobs', JSON.stringify(jobs));
+
+          showAlert('✓ Job listing published successfully!', 'success');
+          closeUploadJobForm();
+          loadStoredJobs();
+        });
+      }
+    });
+
+    // Load stored jobs
+    function loadStoredJobs() {
+      const jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+      const totalJobsStat = document.getElementById('totalJobs');
+      const activeJobsStat = document.getElementById('activeJobs');
+
+      if (totalJobsStat) {
+        totalJobsStat.textContent = jobs.length;
+      }
+      if (activeJobsStat) {
+        activeJobsStat.textContent = jobs.length.toLocaleString();
+      }
+
+      refreshLandingStats();
+    }
+
+    // Load stored CVs
+    function loadStoredCVs() {
+      const cvs = JSON.parse(localStorage.getItem('applicantCVs')) || [];
+      const cvList = document.getElementById('cvList');
+      const applicationsStat = document.getElementById('applications');
+      const totalApplicationsStat = document.getElementById('totalApplications');
+
+      if (applicationsStat) {
+        applicationsStat.textContent = cvs.length.toLocaleString();
+      }
+      if (totalApplicationsStat) {
+        totalApplicationsStat.textContent = cvs.length;
+      }
+
+      refreshLandingStats();
+
+      if (!cvList) {
+        return;
+      }
+
+      if (cvs.length === 0) {
+        cvList.innerHTML = `
+          <div style="text-align: center; color: #999; padding: 40px; grid-column: 1 / -1;">
+            <ion-icon name="document-text-outline" style="font-size: 64px; margin-bottom: 15px; color: #ccc;"></ion-icon>
+            <p>No applications received yet</p>
+          </div>
+        `;
+        return;
+      }
+
+      cvList.innerHTML = cvs.map((cv, index) => `
+        <div class="cv-card">
+          <h3>${escapeHtml(cv.name)}</h3>
+          <p><strong>Email:</strong> ${escapeHtml(cv.email)}</p>
+          <p><strong>Phone:</strong> ${escapeHtml(cv.phone)}</p>
+          <p><strong>Job Applied:</strong> ${escapeHtml(cv.jobApplied)}</p>
+          <p><strong>Applied On:</strong> ${new Date(cv.appliedDate).toLocaleDateString()}</p>
+          <div class="cv-card-actions">
+            <button class="cv-btn cv-btn-view" onclick="viewCV(${index})">View CV</button>
+            <button class="cv-btn cv-btn-reject" onclick="rejectCV(${index})">Reject</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function refreshLandingStats() {
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+      const cvs = JSON.parse(localStorage.getItem('applicantCVs')) || [];
+
+      const employerCount = new Set(
+        jobs
+          .map((job) => (job.company || '').trim())
+          .filter(Boolean)
+      ).size;
+
+      const totalUsersEl = document.getElementById('totalUsers');
+      const applicationsEl = document.getElementById('applications');
+      const employersEl = document.getElementById('employers');
+
+      if (totalUsersEl) totalUsersEl.textContent = users.length.toLocaleString();
+      if (applicationsEl) applicationsEl.textContent = cvs.length.toLocaleString();
+      if (employersEl) employersEl.textContent = employerCount.toLocaleString();
+    }
+
+    // View CV details
+    function viewCV(index) {
+      const cvs = JSON.parse(localStorage.getItem('applicantCVs')) || [];
+      const cv = cvs[index];
+      
+      const modal = `
+        CV Details for ${cv.name}
+        \n\nEmail: ${cv.email}
+        \nPhone: ${cv.phone}
+        \nJob Applied: ${cv.jobApplied}
+        \n\nCV Summary:\n${cv.cvSummary}
+      `;
+
+      alert(modal);
+    }
+
+    // Reject CV
+    function rejectCV(index) {
+      if (confirm('Are you sure you want to reject this application?')) {
+        let cvs = JSON.parse(localStorage.getItem('applicantCVs')) || [];
+        const rejectedName = cvs[index].name;
+        cvs.splice(index, 1);
+        localStorage.setItem('applicantCVs', JSON.stringify(cvs));
+        showAlert(`Application from ${rejectedName} has been rejected.`, 'success');
+        loadStoredCVs();
+      }
+    }
+
+    // Update admin display name
+    function updateAdminDisplayName() {
+      const adminUsername = localStorage.getItem('adminUsername');
+      const adminDisplayName = document.getElementById('adminDisplayName');
+      if (!adminDisplayName) {
+        return;
+      }
+
+      if (adminUsername) {
+        const adminAccounts = loadAdminAccounts();
+        const account = adminAccounts.find(acc => acc.username === adminUsername);
+        if (account && account.fullname) {
+          adminDisplayName.textContent = `Welcome, ${account.fullname}`;
+        } else {
+          adminDisplayName.textContent = 'Welcome, System Administrator';
+        }
+      }
+    }
+
+    // Initialize on page load
+  </script>
+
+</body>
+</html>

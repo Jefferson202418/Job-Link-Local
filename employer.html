@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employer Portal | Job Link Local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --panel: #ffffff;
+      --ink: #222222;
+      --ink-soft: #5b6472;
+      --accent: #0f4fdc;
+      --accent-dark: #0b3aab;
+      --line: #d9e1ec;
+      --sun: #0f4fdc;
+      --danger: #b42318;
+      --ok: #137333;
+      --warn: #b45309;
+      --shadow: 0 10px 26px rgba(15, 79, 220, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(15, 79, 220, 0.14), transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(11, 58, 171, 0.10), transparent 34%),
+        linear-gradient(130deg, #eef2f6 0%, #f4f7fb 45%, #e8eef7 100%);
+    }
+
+    .app { width: min(1180px, 94vw); margin: 22px auto; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* â”€â”€ Auth View â”€â”€ */
+    .auth-wrap {
+      min-height: calc(100vh - 44px);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      overflow: hidden;
+    }
+
+    .auth-info {
+      padding: clamp(26px, 4vw, 46px);
+      background: linear-gradient(145deg, #0b3aab 0%, #0f4fdc 100%);
+      color: #f8fbff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-info::after {
+      content: "";
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -50px; right: -40px;
+      background: rgba(255, 255, 255, 0.22);
+      filter: blur(1px);
+    }
+
+    .auth-info p  { color: #e5eeff; line-height: 1.55; margin: 0 0 20px; max-width: 40ch; }
+    .auth-info ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .auth-info li { display: flex; gap: 10px; align-items: flex-start; color: #edf3ff; line-height: 1.4; }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; background: var(--sun); flex-shrink: 0; }
+
+    .auth-badges { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { border: 1px solid rgba(255,255,255,.34); border-radius: 999px; padding: 5px 10px; font-size: 12px; color: #edf3ff; }
+
+    .auth-form-panel {
+      padding: clamp(22px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      overflow: auto;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 11px;
+      font-weight: 600;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: color 160ms, border-color 160ms;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .auth-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .auth-form { display: none; flex-direction: column; gap: 10px; }
+    .auth-form.active { display: flex; }
+
+    .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* â”€â”€ Shared Form â”€â”€ */
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .login-info h1 {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .login-info p {
+      margin-top: 0;
+      margin-bottom: 22px;
+      line-height: 1.55;
+      max-width: 44ch;
+      color: #e2e8e6;
+    }
+
+    .login-info ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--ink); font-size: .9rem; }
+
+    input, textarea, select {
+      width: 100%; border: 1px solid #c9d5e6; border-radius: 12px;
+      padding: 11px 12px; font: inherit; color: var(--ink); background: #fff;
+      transition: border-color 180ms, box-shadow 180ms;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 79, 220, .16);
+    }
+    textarea { resize: vertical; min-height: 88px; }
+
+    button { font: inherit; border: 0; border-radius: 12px; padding: 11px 14px; cursor: pointer; transition: transform 180ms, filter 180ms; }
+    button:hover { transform: translateY(-1px); filter: brightness(.96); }
+
+    .btn-main  { background: var(--accent); color: #fff; font-weight: 600; }
+    .btn-light { background: #f3f7ff; color: var(--ink); border: 1px solid #c9d8f4; font-weight: 600; }
+    .btn-danger { background: var(--danger); color: #fff; font-weight: 600; }
+    .btn-warn   { background: var(--warn);   color: #fff; font-weight: 600; }
+    .btn-sm { padding: 6px 10px; font-size: .84rem; border-radius: 8px; }
+
+    .status-msg { min-height: 18px; font-size: .88rem; font-weight: 600; padding: 2px 0; }
+    .status-msg.err { color: var(--danger); }
+    .status-msg.ok  { color: var(--ok); }
+    .muted { color: var(--ink-soft); font-size: .86rem; margin: 0; }
+
+    /* \u2500\u2500 Dashboard shell \u2500\u2500 */
+    .dashboard { display: none; animation: rise 480ms ease; }
+    .dashboard.show { display: block; }
+    @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 20px; margin-bottom: 16px; flex-wrap: wrap; }
+    .brand  { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(145deg,#0b3aab,#0f4fdc); color: #fff; font-family: "Space Grotesk",sans-serif; display: grid; place-items: center; font-weight: 700; flex-shrink: 0; }
+    .topbar small { color: var(--ink-soft); display: block; font-size: .82rem; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+    .dash-nav { display: flex; gap: 4px; flex-wrap: wrap; padding: 8px; background: #e9f0fb; border-radius: 14px; margin-bottom: 16px; }
+    .dash-tab { padding: 9px 14px; border-radius: 10px; font-weight: 600; color: var(--ink-soft); background: transparent; border: 0; cursor: pointer; font-size: 13px; transition: all 160ms; white-space: nowrap; }
+    .dash-tab.active { background: var(--accent); color: #fff; }
+    .dash-tab:hover:not(.active) { background: rgba(15,79,220,.1); color: var(--accent); }
+
+    .section { display: none; animation: rise 340ms ease; }
+    .section.active { display: block; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { padding: 16px; }
+    .stat h3 { font-size: 1.8rem; margin-bottom: 4px; }
+    .stat p  { margin: 0; color: var(--ink-soft); font-size: .85rem; }
+    .stat-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); margin-bottom: 4px; }
+
+    /* Job list */
+    .jobs-list { display: grid; gap: 10px; }
+    .job-item { border: 1px solid #d9e1ec; border-radius: 12px; padding: 13px; background: #fff; }
+    .job-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .job-item h3 { font-size: 1rem; margin-bottom: 3px; }
+    .meta { font-size: .83rem; color: var(--ink-soft); margin: 3px 0 6px; }
+    .pill { display: inline-block; border-radius: 999px; background: #eaf2ff; color: #0b3aab; font-size: .76rem; padding: 2px 8px; margin-right: 3px; margin-top: 4px; }
+    .item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+    /* Applicant / shortlist cards */
+    .applicant-card { border: 1px solid #d9e1ec; border-radius: 12px; padding: 13px; background: #fff; margin-bottom: 10px; }
+    .applicant-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .applicant-name { font-weight: 700; font-size: .98rem; }
+    .shortlist-badge { display: inline-block; border-radius: 999px; font-size: .73rem; font-weight: 700; padding: 3px 10px; }
+    .shortlist-badge.shortlisted { background: #d1fae5; color: #065f46; }
+    .shortlist-badge.rejected    { background: #fee2e2; color: #991b1b; }
+    .shortlist-badge.pending     { background: #fef3c7; color: #92400e; }
+    .applicant-meta { font-size: .82rem; color: var(--ink-soft); margin: 4px 0 8px; }
+    .skill-tag { display: inline-block; background: #f0f4ff; color: #2246a1; border-radius: 6px; padding: 2px 7px; font-size: .76rem; margin: 2px; }
+    .shortlist-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .notes-input { margin-top: 8px; }
+
+    /* Messages */
+    .chat-list { display: grid; gap: 10px; max-height: 360px; overflow: auto; padding-right: 2px; }
+    .msg-item { border-radius: 12px; padding: 11px; }
+    .msg-item.admin    { border-left: 4px solid var(--sun); background: #f4f8ff; border: 1px solid #d9e6ff; border-left: 4px solid var(--sun); }
+    .msg-item.employer { border-left: 4px solid var(--accent); background: #eef4ff; border: 1px solid #cbdcff; border-left: 4px solid var(--accent); }
+    .msg-item p { margin: 0; line-height: 1.45; white-space: pre-wrap; }
+
+    /* Profile */
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .profile-verify { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #edf3ff; border: 1px solid #c8d9fb; margin-bottom: 12px; font-size: .9rem; color: #0b3aab; }
+
+    /* Panel */
+    .panel { padding: 18px; margin-bottom: 14px; }
+    .panel h2 { font-size: 1.15rem; margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { margin-bottom: 12px; }
+
+    /* Filters */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+    .filter-bar select, .filter-bar input { width: auto; flex: 1 1 180px; }
+
+    /* Status badges */
+    .status-badge { display: inline-block; border-radius: 999px; font-size: .73rem; font-weight: 700; padding: 3px 10px; letter-spacing: .3px; }
+    .status-badge.pending  { background: #fef3c7; color: #92400e; }
+    .status-badge.approved { background: #d1fae5; color: #065f46; }
+    .status-badge.declined { background: #fee2e2; color: #991b1b; }
+
+    .empty-state { text-align: center; padding: 30px; color: var(--ink-soft); }
+    .empty-state p { margin: 8px 0 0; }
+
+    @media (max-width: 980px) {
+      .auth-wrap, .reg-grid, .form-row, .profile-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .app { width: min(100%, 96vw); }
+    }
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: 1fr; }
+      .auth-info { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+
+    <!-- â•â• Auth View â•â• -->
+    <section class="card auth-wrap" id="authView">
+      <aside class="auth-info">
+        <h1>Employer Portal</h1>
+        <p>Post jobs, manage applicants, shortlist candidates, and grow your team from one place.</p>
+        <ul>
+          <li><span class="dot"></span>Register and verify your business identity</li>
+          <li><span class="dot"></span>Create, edit, and manage job listings</li>
+          <li><span class="dot"></span>Review and evaluate applicants per job</li>
+          <li><span class="dot"></span>Shortlist or reject based on qualifications</li>
+        </ul>
+        <div class="auth-badges">
+          <span class="badge">Registration &amp; Profile</span>
+          <span class="badge">Job Posting Management</span>
+          <span class="badge">Applicant Dashboard</span>
+          <span class="badge">Candidate Shortlisting</span>
+        </div>
+      </aside>
+
+      <div class="auth-form-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLoginBtn" type="button">Login</button>
+          <button class="auth-tab" id="tabRegisterBtn" type="button">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="auth-form active" id="loginForm" novalidate>
+          <h2>Employer Login</h2>
+          <p class="muted" style="margin:0 0 12px">Sign in to manage your jobs and applicants.</p>
+          <div class="form-group">
+            <label for="loginEmail">Work Email</label>
+            <input id="loginEmail" type="email" placeholder="hr@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="At least 6 characters" required />
+          </div>
+          <button class="btn-main" type="submit" style="width:100%">Login to Dashboard</button>
+          <p class="status-msg" id="loginStatus"></p>
+          <p class="muted" style="text-align:center;margin-top:6px">No account yet? <a href="#" id="goRegisterLink" style="color:var(--accent);font-weight:600">Register here</a></p>
+        </form>
+
+        <!-- Register Form -->
+        <form class="auth-form" id="registerForm" novalidate>
+          <h2>Business Registration</h2>
+          <p class="muted" style="margin:0 0 12px">Create your verified employer account.</p>
+          <div class="reg-grid">
+            <div class="form-group">
+              <label for="regCompany">Company / Business Name *</label>
+              <input id="regCompany" type="text" placeholder="Olongapo Logistics Inc." required />
+            </div>
+            <div class="form-group">
+              <label for="regContact">Contact Person *</label>
+              <input id="regContact" type="text" placeholder="Juan Dela Cruz" required />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Work Email *</label>
+              <input id="regEmail" type="email" placeholder="hr@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Phone Number *</label>
+              <input id="regPhone" type="tel" placeholder="+63 912 345 6789" required />
+            </div>
+            <div class="form-group">
+              <label for="regType">Business Type *</label>
+              <select id="regType" required>
+                <option value="">Select type</option>
+                <option>Retail</option><option>Manufacturing</option><option>Services</option>
+                <option>Healthcare</option><option>Technology</option><option>Logistics</option>
+                <option>Government</option><option>Education</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regTin">TIN / Business Permit No. *</label>
+              <input id="regTin" type="text" placeholder="000-000-000 or BPN-XXXX" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regAddress">Business Address *</label>
+            <input id="regAddress" type="text" placeholder="123 Rizal Ave., Olongapo City" required />
+          </div>
+          <div class="reg-grid">
+            <div class="form-group">
+              <label for="regPassword">Password *</label>
+              <input id="regPassword" type="password" placeholder="At least 6 characters" required />
+            </div>
+            <div class="form-group">
+              <label for="regConfirm">Confirm Password *</label>
+              <input id="regConfirm" type="password" placeholder="Re-enter password" required />
+            </div>
+          </div>
+          <button class="btn-main" type="submit" style="width:100%">Create Employer Account</button>
+          <p class="status-msg" id="registerStatus"></p>
+          <p class="muted" style="text-align:center;margin-top:6px">Already registered? <a href="#" id="goLoginLink" style="color:var(--accent);font-weight:600">Login here</a></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- â•â• Dashboard â•â• -->
+    <section class="dashboard" id="dashView">
+      <header class="topbar card">
+        <div class="brand">
+          <div class="brand-mark">EP</div>
+          <div>
+            <h2 id="dashCompanyName">Employer Portal</h2>
+            <small id="dashEmail">Loading...</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-light btn-sm" id="editProfileQuickBtn" type="button">Edit Profile</button>
+          <button class="btn-light btn-sm" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <nav class="dash-nav card" style="padding:8px">
+        <button class="dash-tab active" data-target="overviewSection"   type="button">Overview</button>
+        <button class="dash-tab"        data-target="profileSection"    type="button">Profile</button>
+        <button class="dash-tab"        data-target="jobsSection"       type="button">Job Postings</button>
+        <button class="dash-tab"        data-target="applicantsSection" type="button">Applicants</button>
+        <button class="dash-tab"        data-target="shortlistSection"  type="button">Shortlisting</button>
+        <button class="dash-tab"        data-target="messagesSection"   type="button">Messages</button>
+      </nav>
+
+      <!-- Overview -->
+      <div class="section active" id="overviewSection">
+        <div class="stats">
+          <article class="stat card">
+            <div class="stat-label">Active Jobs</div>
+            <h3 id="statApproved">0</h3><p>Approved postings</p>
+          </article>
+          <article class="stat card">
+            <div class="stat-label">Pending Review</div>
+            <h3 id="statPending">0</h3><p>Awaiting admin</p>
+          </article>
+          <article class="stat card">
+            <div class="stat-label">Applicants</div>
+            <h3 id="statApplicants">0</h3><p>Total applications</p>
+          </article>
+          <article class="stat card">
+            <div class="stat-label">Shortlisted</div>
+            <h3 id="statShortlisted">0</h3><p>Candidates selected</p>
+          </article>
+        </div>
+        <div class="panel card">
+          <h2>Recent Job Postings</h2>
+          <div id="recentJobsList"></div>
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="section" id="profileSection">
+        <article class="panel card">
+          <h2>Employer Registration and Profile</h2>
+          <p class="muted" style="margin-bottom:14px">Keep your company details accurate â€” verified businesses display a legitimacy badge on all job postings.</p>
+          <div class="profile-verify">
+            <div>
+              <strong>Business Identity Registered</strong><br>
+              <span style="font-size:.85rem">Your TIN / Business Permit was submitted at registration. Your postings carry a verified badge.</span>
+            </div>
+          </div>
+          <form id="profileForm" novalidate>
+            <div class="profile-grid">
+              <div class="form-group"><label for="profCompany">Company Name *</label><input id="profCompany" type="text" required /></div>
+              <div class="form-group"><label for="profContact">Contact Person *</label><input id="profContact" type="text" required /></div>
+              <div class="form-group"><label for="profEmail">Work Email</label><input id="profEmail" type="email" /></div>
+              <div class="form-group"><label for="profPhone">Phone Number</label><input id="profPhone" type="tel" /></div>
+              <div class="form-group">
+                <label for="profType">Business Type</label>
+                <select id="profType">
+                  <option value="">Select type</option>
+                  <option>Retail</option><option>Manufacturing</option><option>Services</option>
+                  <option>Healthcare</option><option>Technology</option><option>Logistics</option>
+                  <option>Government</option><option>Education</option><option>Other</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="profTin">TIN / Business Permit No.</label><input id="profTin" type="text" /></div>
+            </div>
+            <div class="form-group"><label for="profAddress">Business Address</label><input id="profAddress" type="text" /></div>
+            <div class="form-group">
+              <label for="profBio">Company Description</label>
+              <textarea id="profBio" placeholder="Brief overview of your business and industry."></textarea>
+            </div>
+            <button class="btn-main" type="submit">Save Profile</button>
+            <p class="status-msg" id="profileStatus"></p>
+          </form>
+        </article>
+      </div>
+
+      <!-- Job Postings -->
+      <div class="section" id="jobsSection">
+        <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start">
+          <article class="panel card">
+            <h2 id="jobFormHeading">Post a New Job</h2>
+            <form id="jobPostForm" novalidate>
+              <input type="hidden" id="editingJobId" value="" />
+              <div class="form-row">
+                <div class="form-group"><label for="jobTitle">Job Title *</label><input id="jobTitle" type="text" placeholder="Warehouse Associate" required /></div>
+                <div class="form-group"><label for="jobLocation">Location *</label><input id="jobLocation" type="text" placeholder="Olongapo City" required /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="jobType">Work Type *</label>
+                  <select id="jobType" required>
+                    <option value="">Select one</option>
+                    <option>Full-time</option><option>Part-time</option><option>Contract</option><option>Project-based</option>
+                  </select>
+                </div>
+                <div class="form-group"><label for="jobSalary">Salary / Budget *</label><input id="jobSalary" type="text" placeholder="PHP 18,000 â€“ 22,000" required /></div>
+              </div>
+              <div class="form-group">
+                <label for="jobCategory">Category</label>
+                <select id="jobCategory">
+                  <option value="">Select category</option>
+                  <option>Healthcare</option><option>Technology</option><option>Business</option><option>Operations</option>
+                  <option>Customer Service</option><option>Skilled Trades</option><option>Logistics</option><option>Other</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="jobRequirements">Requirements</label><textarea id="jobRequirements" placeholder="Minimum qualifications, education, licenses..."></textarea></div>
+              <div class="form-group"><label for="jobDescription">Job Description *</label><textarea id="jobDescription" placeholder="Responsibilities and expectations." required></textarea></div>
+              <div class="form-group"><label for="jobSkills">Skill Tags (comma-separated)</label><input id="jobSkills" type="text" placeholder="Forklift, Safety, MS Office" /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn-main" type="submit" id="jobSubmitBtn">Post Job</button>
+                <button class="btn-light" type="button" id="cancelEditBtn" style="display:none">Cancel Edit</button>
+              </div>
+              <p class="status-msg" id="jobStatus"></p>
+            </form>
+          </article>
+
+          <article class="panel card">
+            <h2>Your Job Listings</h2>
+            <div class="filter-bar">
+              <select id="jobStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="declined">Declined</option>
+              </select>
+            </div>
+            <div class="jobs-list" id="jobsList" style="max-height:520px;overflow:auto;"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Applicants -->
+      <div class="section" id="applicantsSection">
+        <article class="panel card">
+          <h2>Applicant Management Dashboard</h2>
+          <p class="muted" style="margin-bottom:12px">Review applicants for each of your job postings and track their qualifications.</p>
+          <div class="filter-bar">
+            <select id="applicantJobFilter"><option value="">All Jobs</option></select>
+            <input id="applicantSearch" type="text" placeholder="Search by name or skill" />
+          </div>
+          <div id="applicantsList"></div>
+        </article>
+      </div>
+
+      <!-- Shortlisting -->
+      <div class="section" id="shortlistSection">
+        <article class="panel card">
+          <h2>Candidate Shortlisting</h2>
+          <p class="muted" style="margin-bottom:12px">Shortlist or reject candidates based on qualifications. Add evaluation notes to each decision.</p>
+          <div class="filter-bar">
+            <select id="shortlistJobFilter"><option value="">All Jobs</option></select>
+            <select id="shortlistStatusFilter">
+              <option value="">All Decisions</option>
+              <option value="shortlisted">Shortlisted</option>
+              <option value="rejected">Rejected</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <div id="shortlistItems"></div>
+        </article>
+      </div>
+
+      <!-- Messages -->
+      <div class="section" id="messagesSection">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+          <article class="panel card">
+            <h2>Message Admin</h2>
+            <form id="messageForm" novalidate>
+              <div class="form-group"><label for="adminSubject">Subject *</label><input id="adminSubject" type="text" placeholder="Approval request or inquiry" required /></div>
+              <div class="form-group"><label for="adminMessage">Message *</label><textarea id="adminMessage" placeholder="Compose your message to admin..." required></textarea></div>
+              <button class="btn-main" type="submit">Send Message</button>
+              <p class="status-msg" id="messageStatus"></p>
+            </form>
+          </article>
+          <article class="panel card">
+            <h2>Conversation Timeline</h2>
+            <div class="chat-list" id="chatList"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+
+    const K = {
+      accounts:  'employer_accounts',
+      session:   'employer_session',
+      jobs:      'employer_jobs',
+      msgs:      'employer_admin_messages',
+      shortlist: 'employer_shortlist'
+    };
+
+    const get  = (key, fb) => { try { return JSON.parse(localStorage.getItem(key)) ?? fb; } catch(_){ return fb; } };
+    const set  = (key, v)  => localStorage.setItem(key, JSON.stringify(v));
+    const $    = id => document.getElementById(id);
+    const esc  = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    const fmt  = iso => new Date(iso).toLocaleString([], { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+
+    const setMsg   = (el, txt, ok) => { el.textContent = txt; el.className = 'status-msg '+(ok?'ok':'err'); };
+    const clearMsg = el => { el.textContent=''; el.className='status-msg'; };
+
+    let session   = get(K.session, null);
+    let editingId = null;
+
+    // â”€â”€ Auth tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    const switchAuthTab = tab => {
+      $('loginForm').classList.toggle('active',   tab==='login');
+      $('registerForm').classList.toggle('active',tab==='register');
+      $('tabLoginBtn').classList.toggle('active', tab==='login');
+      $('tabRegisterBtn').classList.toggle('active',tab==='register');
+    };
+    $('tabLoginBtn').addEventListener('click',   () => switchAuthTab('login'));
+    $('tabRegisterBtn').addEventListener('click', () => switchAuthTab('register'));
+    $('goRegisterLink').addEventListener('click', e => { e.preventDefault(); switchAuthTab('register'); });
+    $('goLoginLink').addEventListener('click',    e => { e.preventDefault(); switchAuthTab('login'); });
+
+    // â”€â”€ Register â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    $('registerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const st = $('registerStatus');
+      clearMsg(st);
+      const company  = $('regCompany').value.trim();
+      const contact  = $('regContact').value.trim();
+      const email    = $('regEmail').value.trim().toLowerCase();
+      const phone    = $('regPhone').value.trim();
+      const type     = $('regType').value;
+      const tin      = $('regTin').value.trim();
+      const address  = $('regAddress').value.trim();
+      const password = $('regPassword').value;
+      const confirm  = $('regConfirm').value;
+
+      if (!company||!contact||!email||!phone||!type||!tin||!address||!password||!confirm) {
+        setMsg(st,'Please complete all required fields.',false); return;
+      }
+      if (!/\S+@\S+\.\S+/.test(email)) { setMsg(st,'Enter a valid work email.',false); return; }
+      if (password.length < 6)          { setMsg(st,'Password must be at least 6 characters.',false); return; }
+      if (password !== confirm)          { setMsg(st,'Passwords do not match.',false); return; }
+
+      const accounts = get(K.accounts, []);
+      if (accounts.some(a => a.email.toLowerCase() === email)) {
+        setMsg(st,'An account with that email already exists.',false); return;
+      }
+      accounts.push({ company, contact, email, phone, type, tin, address, password, bio:'', createdAt:new Date().toISOString() });
+      set(K.accounts, accounts);
+
+      const msgs = get(K.msgs, []);
+      msgs.push({ from:'admin', subject:'Welcome to Job Link Local', body:`Welcome, ${company}! Your employer account is verified. Please complete your profile and post your first job for admin approval.`, createdAt:new Date().toISOString(), read:false });
+      set(K.msgs, msgs);
+
+      setMsg(st,'Account created! Opening dashboardâ€¦',true);
+      setTimeout(() => openDashboard({ email, company, contact }), 500);
+    });
+
+    // â”€â”€ Login â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    $('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const st = $('loginStatus');
+      clearMsg(st);
+      const email    = $('loginEmail').value.trim().toLowerCase();
+      const password = $('loginPassword').value;
+      if (!email||!password) { setMsg(st,'Please enter your email and password.',false); return; }
+
+      const accounts = get(K.accounts, []);
+      const found    = accounts.find(a => a.email.toLowerCase()===email && a.password===password);
+      if (!found) { setMsg(st,'Invalid email or password.',false); return; }
+
+      setMsg(st,'Login successful. Opening dashboardâ€¦',true);
+      setTimeout(() => openDashboard({ email:found.email, company:found.company, contact:found.contact }), 300);
+    });
+
+    // â”€â”€ Open Dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function openDashboard(sess) {
+      session = sess;
+      set(K.session, sess);
+      $('authView').style.display  = 'none';
+      $('dashView').classList.add('show');
+      $('dashCompanyName').textContent = sess.company || 'Employer Portal';
+      $('dashEmail').textContent       = 'Signed in as ' + sess.email;
+      loadProfileFields();
+      seedDemoJobsIfEmpty();
+      renderAll();
+    }
+
+    $('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(K.session);
+      session = null;
+      $('dashView').classList.remove('show');
+      $('authView').style.display = 'grid';
+      $('loginForm').reset();
+      clearMsg($('loginStatus'));
+      switchAuthTab('login');
+    });
+    $('editProfileQuickBtn').addEventListener('click', () => activateTab('profileSection'));
+
+    // â”€â”€ Dashboard tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function activateTab(id) {
+      document.querySelectorAll('.dash-tab').forEach(b   => b.classList.toggle('active', b.dataset.target===id));
+      document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('active', sec.id===id));
+      if (id==='applicantsSection') renderApplicants();
+      if (id==='shortlistSection')  renderShortlist();
+    }
+    document.querySelectorAll('.dash-tab').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.target)));
+
+    // â”€â”€ 2.1 Profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function loadProfileFields() {
+      if (!session) return;
+      const a = get(K.accounts,[]).find(x => x.email.toLowerCase()===session.email.toLowerCase());
+      if (!a) return;
+      $('profCompany').value = a.company || '';
+      $('profContact').value = a.contact || '';
+      $('profEmail').value   = a.email   || '';
+      $('profPhone').value   = a.phone   || '';
+      $('profType').value    = a.type    || '';
+      $('profTin').value     = a.tin     || '';
+      $('profAddress').value = a.address || '';
+      $('profBio').value     = a.bio     || '';
+    }
+
+    $('profileForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const st = $('profileStatus');
+      const company = $('profCompany').value.trim();
+      const contact = $('profContact').value.trim();
+      if (!company||!contact) { setMsg(st,'Company name and contact person are required.',false); return; }
+      const accounts = get(K.accounts,[]);
+      const idx = accounts.findIndex(a => a.email.toLowerCase()===session.email.toLowerCase());
+      if (idx!==-1) {
+        Object.assign(accounts[idx],{ company, contact, phone:$('profPhone').value.trim(), type:$('profType').value, tin:$('profTin').value.trim(), address:$('profAddress').value.trim(), bio:$('profBio').value.trim() });
+        set(K.accounts, accounts);
+        session.company = company;
+        set(K.session, session);
+        $('dashCompanyName').textContent = company;
+        setMsg(st,'Profile saved.',true);
+        setTimeout(()=>clearMsg(st),2200);
+      }
+    });
+
+    // â”€â”€ 2.2 Job Postings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function seedDemoJobsIfEmpty() {
+      if (!session) return;
+      const jobs = get(K.jobs,[]);
+      if (jobs.some(j=>j.employerEmail===session.email)) return;
+      jobs.push({ id:'demo_'+Date.now(), employerEmail:session.email, company:session.company, title:'Warehouse Associate', location:'Olongapo City', type:'Full-time', salary:'PHP 16,000 â€“ 19,000', category:'Operations', requirements:'At least HS graduate. Willing to do manual labor.', description:'Handle inventory, stock arrangement, and order fulfillment.', skills:['Inventory','Organization','Safety'], status:'pending', createdAt:new Date().toISOString() });
+      set(K.jobs, jobs);
+    }
+
+    function renderJobs() {
+      const mine     = get(K.jobs,[]).filter(j=>j.employerEmail===(session&&session.email));
+      const filter   = $('jobStatusFilter').value;
+      const filtered = filter ? mine.filter(j=>j.status===filter) : mine;
+      const el = $('jobsList');
+      if (!filtered.length) { el.innerHTML='<div class="empty-state"><p>No postings yet. Use the form to create one.</p></div>'; return; }
+      el.innerHTML = filtered.slice().reverse().map(job => {
+        const st = job.status||'pending';
+        return `<article class="job-item">
+          <div class="job-item-head">
+            <div><h3>${esc(job.title)}</h3><div class="meta">${esc(job.location)} | ${esc(job.type)} | ${esc(job.salary)}</div></div>
+            <span class="status-badge ${st}">${st.charAt(0).toUpperCase()+st.slice(1)}</span>
+          </div>
+          ${job.requirements?`<p style="font-size:.83rem;color:#4a5f57;margin:4px 0"><strong>Requirements:</strong> ${esc(job.requirements)}</p>`:''}
+          <p style="font-size:.86rem;margin:4px 0">${esc(job.description)}</p>
+          ${(job.skills||[]).map(s=>`<span class="pill">${esc(s)}</span>`).join('')}
+          <div class="item-actions">
+            <button class="btn-light btn-sm edit-job-btn" data-id="${esc(job.id)}">Edit</button>
+            <button class="btn-danger btn-sm delete-job-btn" data-id="${esc(job.id)}">Delete</button>
+          </div>
+          <div class="muted" style="margin-top:6px">Posted ${fmt(job.createdAt)}</div>
+        </article>`;
+      }).join('');
+      el.querySelectorAll('.edit-job-btn').forEach(  b => b.addEventListener('click', ()=>startEditJob(b.dataset.id)));
+      el.querySelectorAll('.delete-job-btn').forEach(b => b.addEventListener('click', ()=>deleteJob(b.dataset.id)));
+    }
+
+    function startEditJob(id) {
+      const job = get(K.jobs,[]).find(j=>j.id===id);
+      if (!job) return;
+      editingId = id;
+      $('editingJobId').value    = id;
+      $('jobTitle').value        = job.title        ||'';
+      $('jobLocation').value     = job.location     ||'';
+      $('jobType').value         = job.type         ||'';
+      $('jobSalary').value       = job.salary       ||'';
+      $('jobCategory').value     = job.category     ||'';
+      $('jobRequirements').value = job.requirements ||'';
+      $('jobDescription').value  = job.description  ||'';
+      $('jobSkills').value       = (job.skills||[]).join(', ');
+      $('jobFormHeading').textContent  = 'Edit Job Posting';
+      $('jobSubmitBtn').textContent    = 'Update Job';
+      $('cancelEditBtn').style.display = 'inline-block';
+      activateTab('jobsSection');
+      $('jobFormHeading').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      $('editingJobId').value          = '';
+      $('jobPostForm').reset();
+      $('jobFormHeading').textContent  = 'Post a New Job';
+      $('jobSubmitBtn').textContent    = 'Post Job';
+      $('cancelEditBtn').style.display = 'none';
+      clearMsg($('jobStatus'));
+    }
+    $('cancelEditBtn').addEventListener('click', cancelEdit);
+
+    function deleteJob(id) {
+      if (!confirm('Delete this job posting? This cannot be undone.')) return;
+      set(K.jobs, get(K.jobs,[]).filter(j=>j.id!==id));
+      renderAll();
+    }
+
+    $('jobPostForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const st = $('jobStatus');
+      clearMsg(st);
+      const title        = $('jobTitle').value.trim();
+      const location     = $('jobLocation').value.trim();
+      const type         = $('jobType').value;
+      const salary       = $('jobSalary').value.trim();
+      const category     = $('jobCategory').value;
+      const requirements = $('jobRequirements').value.trim();
+      const description  = $('jobDescription').value.trim();
+      const skills       = $('jobSkills').value.split(',').map(s=>s.trim()).filter(Boolean);
+      if (!title||!location||!type||!salary||!description) { setMsg(st,'Please complete all required fields.',false); return; }
+      const jobs = get(K.jobs,[]);
+      if (editingId) {
+        const idx = jobs.findIndex(j=>j.id===editingId);
+        if (idx!==-1) { Object.assign(jobs[idx],{title,location,type,salary,category,requirements,description,skills,updatedAt:new Date().toISOString()}); set(K.jobs,jobs); setMsg(st,'Job updated.',true); }
+        cancelEdit();
+      } else {
+        jobs.push({id:'job_'+Date.now(),employerEmail:session.email,company:session.company,title,location,type,salary,category,requirements,description,skills,status:'pending',createdAt:new Date().toISOString()});
+        set(K.jobs,jobs);
+        setMsg(st,'Job submitted â€” awaiting admin approval.',true);
+        $('jobPostForm').reset();
+      }
+      setTimeout(()=>clearMsg(st),2200);
+      renderAll();
+    });
+    $('jobStatusFilter').addEventListener('change', renderJobs);
+
+    // â”€â”€ 2.3 Applicants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function getApplicants() {
+      const users  = get('users',[]);
+      const myJobs = get(K.jobs,[]).filter(j=>j.employerEmail===(session&&session.email));
+      const sl     = get(K.shortlist,[]);
+      const out    = [];
+      const titles = myJobs.map(j=>j.title.toLowerCase().trim());
+      users.forEach(u => {
+        (u.appliedJobs||[]).forEach(app => {
+          const t = String(app.title||'').toLowerCase().trim();
+          if (!titles.includes(t)) return;
+          const mj = myJobs.find(j=>j.title.toLowerCase().trim()===t);
+          const sd = sl.find(s=>s.applicantEmail===u.email && s.jobId===(mj&&mj.id));
+          out.push({name:u.name||'Unknown',email:u.email||'',education:u.education||'',experience:u.experienceYears??'',skills:u.skills||[],bio:u.bio||'',appliedAt:app.appliedAt||'',jobTitle:app.title||'',jobId:mj?mj.id:'',decision:sd?sd.decision:'pending',notes:sd?sd.notes:''});
+        });
+      });
+      if (!out.length) {
+        myJobs.forEach((job,i)=>[
+          {name:'Maria Santos',email:'maria.santos@demo.com',education:'BS Nursing',experience:2,skills:['communication','patient care','MS Office'],bio:'Healthcare professional seeking new opportunities.'},
+          {name:'Juan Reyes',  email:'juan.reyes@demo.com',  education:'BS Information Technology',experience:3,skills:['JavaScript','Networking','Excel'],bio:'IT graduate seeking entry-level role.'}
+        ].slice(0,i===0?2:1).forEach(da=>{
+          const sd=sl.find(s=>s.applicantEmail===da.email&&s.jobId===job.id);
+          out.push({...da,appliedAt:new Date().toISOString(),jobTitle:job.title,jobId:job.id,decision:sd?sd.decision:'pending',notes:sd?sd.notes:''});
+        }));
+      }
+      return out;
+    }
+
+    function populateJobFilters() {
+      const jobs = get(K.jobs,[]).filter(j=>j.employerEmail===(session&&session.email));
+      [$('applicantJobFilter'),$('shortlistJobFilter')].forEach(sel=>{
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">All Jobs</option>'+jobs.map(j=>`<option value="${esc(j.id)}">${esc(j.title)}</option>`).join('');
+        sel.value = cur;
+      });
+    }
+
+    function renderApplicants() {
+      populateJobFilters();
+      const jf = $('applicantJobFilter').value;
+      const sf = $('applicantSearch').value.toLowerCase().trim();
+      const filtered = getApplicants().filter(a => (!jf||a.jobId===jf) && (!sf||a.name.toLowerCase().includes(sf)||(a.skills||[]).some(s=>s.toLowerCase().includes(sf))));
+      const el = $('applicantsList');
+      if (!filtered.length) { el.innerHTML='<div class="empty-state"><p>No applicants found for the selected filter.</p></div>'; return; }
+      el.innerHTML = filtered.map(a=>`
+        <div class="applicant-card">
+          <div class="applicant-head">
+            <div><div class="applicant-name">${esc(a.name)}</div><div class="applicant-meta">${esc(a.email)} &nbsp;|&nbsp; Applied for: <strong>${esc(a.jobTitle)}</strong></div></div>
+            <span class="shortlist-badge ${a.decision}">${a.decision.charAt(0).toUpperCase()+a.decision.slice(1)}</span>
+          </div>
+          <div class="applicant-meta">Education: ${esc(a.education||'N/A')} &nbsp;|&nbsp; Experience: ${a.experience!==''?a.experience+' yr(s)':'N/A'}</div>
+          ${a.bio?`<p style="font-size:.85rem;margin:4px 0">${esc(a.bio)}</p>`:''}
+          <div style="margin-top:4px">${(a.skills||[]).map(s=>`<span class="skill-tag">${esc(s)}</span>`).join('')}</div>
+          ${a.appliedAt?`<div class="muted" style="margin-top:6px">Applied: ${fmt(a.appliedAt)}</div>`:''}
+        </div>`).join('');
+    }
+    $('applicantJobFilter').addEventListener('change', renderApplicants);
+    $('applicantSearch').addEventListener('input',    renderApplicants);
+
+    // â”€â”€ 2.4 Shortlisting â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function renderShortlist() {
+      populateJobFilters();
+      const jf = $('shortlistJobFilter').value;
+      const sf = $('shortlistStatusFilter').value;
+      const filtered = getApplicants().filter(a=>(!jf||a.jobId===jf)&&(!sf||a.decision===sf));
+      const el = $('shortlistItems');
+      if (!filtered.length) { el.innerHTML='<div class="empty-state"><p>No candidates found for the selected filters.</p></div>'; return; }
+      el.innerHTML = filtered.map((a,i)=>`
+        <div class="applicant-card" id="slcard_${i}">
+          <div class="applicant-head">
+            <div><div class="applicant-name">${esc(a.name)}</div><div class="applicant-meta">${esc(a.email)} &nbsp;|&nbsp; Job: <strong>${esc(a.jobTitle)}</strong></div></div>
+            <span class="shortlist-badge ${a.decision}" id="slbadge_${i}">${a.decision.charAt(0).toUpperCase()+a.decision.slice(1)}</span>
+          </div>
+          <div class="applicant-meta">Education: ${esc(a.education||'N/A')} &nbsp;|&nbsp; Experience: ${a.experience!==''?a.experience+' yr(s)':'N/A'}</div>
+          <div style="margin:6px 0">${(a.skills||[]).map(s=>`<span class="skill-tag">${esc(s)}</span>`).join('')}</div>
+          <div class="shortlist-actions">
+            <button class="btn-main btn-sm sl-btn"   data-idx="${i}" data-email="${esc(a.email)}" data-jobid="${esc(a.jobId)}" data-decision="shortlisted">Shortlist</button>
+            <button class="btn-danger btn-sm sl-btn" data-idx="${i}" data-email="${esc(a.email)}" data-jobid="${esc(a.jobId)}" data-decision="rejected">Reject</button>
+            <button class="btn-light btn-sm sl-btn"  data-idx="${i}" data-email="${esc(a.email)}" data-jobid="${esc(a.jobId)}" data-decision="pending">Reset</button>
+          </div>
+          <div class="notes-input"><input type="text" class="sl-notes" data-email="${esc(a.email)}" data-jobid="${esc(a.jobId)}" placeholder="Evaluation notesâ€¦" value="${esc(a.notes)}" /></div>
+        </div>`).join('');
+      el.querySelectorAll('.sl-btn').forEach(b=>b.addEventListener('click',()=>saveShortlistDecision(b.dataset.email,b.dataset.jobid,b.dataset.decision,b.dataset.idx)));
+      el.querySelectorAll('.sl-notes').forEach(inp=>inp.addEventListener('change',()=>saveShortlistNotes(inp.dataset.email,inp.dataset.jobid,inp.value.trim())));
+    }
+
+    function saveShortlistDecision(email,jobId,decision,idx) {
+      const sl = get(K.shortlist,[]);
+      const pos = sl.findIndex(s=>s.applicantEmail===email&&s.jobId===jobId);
+      const notes = pos!==-1?sl[pos].notes:'';
+      if (pos!==-1) sl.splice(pos,1);
+      sl.push({applicantEmail:email,jobId,decision,notes,updatedAt:new Date().toISOString()});
+      set(K.shortlist,sl);
+      const badge = document.getElementById('slbadge_'+idx);
+      if (badge){ badge.className='shortlist-badge '+decision; badge.textContent=decision.charAt(0).toUpperCase()+decision.slice(1); }
+      updateStats();
+    }
+
+    function saveShortlistNotes(email,jobId,notes) {
+      const sl=get(K.shortlist,[]);
+      const i=sl.findIndex(s=>s.applicantEmail===email&&s.jobId===jobId);
+      if (i!==-1) sl[i].notes=notes;
+      else sl.push({applicantEmail:email,jobId,decision:'pending',notes,updatedAt:new Date().toISOString()});
+      set(K.shortlist,sl);
+    }
+    $('shortlistJobFilter').addEventListener('change',   renderShortlist);
+    $('shortlistStatusFilter').addEventListener('change',renderShortlist);
+
+    // â”€â”€ Messages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function renderMessages() {
+      const msgs = get(K.msgs,[]);
+      const el   = $('chatList');
+      if (!msgs.length) { el.innerHTML='<p class="muted">No messages yet.</p>'; return; }
+      el.innerHTML = msgs.slice().reverse().map(m=>`
+        <article class="msg-item ${m.from==='admin'?'admin':'employer'}">
+          <div class="meta"><strong>${m.from==='admin'?'Admin':'You'}</strong> | ${esc(m.subject)} | ${fmt(m.createdAt)}</div>
+          <p>${esc(m.body)}</p>
+        </article>`).join('');
+    }
+
+    $('messageForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const st=$('messageStatus');
+      clearMsg(st);
+      const subject=$('adminSubject').value.trim();
+      const body   =$('adminMessage').value.trim();
+      if (!subject||!body) { setMsg(st,'Please include a subject and message.',false); return; }
+      const msgs=get(K.msgs,[]);
+      msgs.push({from:'employer',subject,body,createdAt:new Date().toISOString(),read:true});
+      msgs.push({from:'admin',subject:'Re: '+subject,body:'Admin received your message and will follow up shortly.',createdAt:new Date(Date.now()+30000).toISOString(),read:false});
+      set(K.msgs,msgs);
+      setMsg(st,'Message sent to admin.',true);
+      $('messageForm').reset();
+      renderMessages();
+      setTimeout(()=>clearMsg(st),2200);
+    });
+
+    // â”€â”€ Stats & Overview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    function updateStats() {
+      const jobs = get(K.jobs,[]).filter(j=>j.employerEmail===(session&&session.email));
+      const sl   = get(K.shortlist,[]);
+      const apps = getApplicants();
+      $('statApproved').textContent    = String(jobs.filter(j=>j.status==='approved').length);
+      $('statPending').textContent     = String(jobs.filter(j=>j.status==='pending').length);
+      $('statApplicants').textContent  = String(apps.length);
+      $('statShortlisted').textContent = String(sl.filter(s=>s.decision==='shortlisted').length);
+    }
+
+    function renderRecentJobs() {
+      const jobs = get(K.jobs,[]).filter(j=>j.employerEmail===(session&&session.email));
+      const el   = $('recentJobsList');
+      if (!jobs.length) { el.innerHTML='<div class="empty-state"><p>No job postings yet. Go to Job Postings to create one.</p></div>'; return; }
+      el.innerHTML = jobs.slice(-3).reverse().map(job=>{
+        const st=job.status||'pending';
+        return `<article class="job-item" style="margin-bottom:8px">
+          <div class="job-item-head">
+            <div><h3>${esc(job.title)}</h3><div class="meta">${esc(job.location)} | ${esc(job.type)} | ${esc(job.salary)}</div></div>
+            <span class="status-badge ${st}">${st.charAt(0).toUpperCase()+st.slice(1)}</span>
+          </div></article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderJobs();
+      renderMessages();
+      renderRecentJobs();
+      updateStats();
+    }
+
+    // â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    if (session) openDashboard(session);
+
+    window.addEventListener('storage', e => {
+      if (e.key===K.jobs || e.key===K.msgs) renderAll();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>System Administrator | Job Link Local</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+	<style>
+		:root {
+			--bg: #071126;
+			--paper: #0f1e3f;
+			--ink: #e7efff;
+			--muted: #9fb0d4;
+			--line: #2a4270;
+			--accent: #3b82f6;
+			--accent-dark: #2563eb;
+			--warning: #b45309;
+			--danger: #b91c1c;
+			--radius: 14px;
+			--shadow: 0 14px 34px rgba(4, 10, 24, 0.46);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+			color: var(--ink);
+			background:
+				radial-gradient(circle at 12% 10%, #16376f 0 20%, transparent 21%),
+				radial-gradient(circle at 88% 0%, #142f5b 0 22%, transparent 23%),
+				var(--bg);
+		}
+
+		.shell {
+			max-width: 1180px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		.hero {
+			background: linear-gradient(140deg, #0a1b3f 0%, #123066 60%, #1b4f9a 100%);
+			color: #f2f7ff;
+			border-radius: 22px;
+			padding: 22px;
+			box-shadow: var(--shadow);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero::after {
+			content: '';
+			position: absolute;
+			width: 260px;
+			height: 260px;
+			border-radius: 50%;
+			right: -80px;
+			top: -110px;
+			background: rgba(226, 238, 255, 0.12);
+		}
+
+		h1 {
+			margin: 0;
+			font-size: clamp(26px, 4vw, 40px);
+			letter-spacing: 0.4px;
+		}
+
+		.sub {
+			margin-top: 8px;
+			max-width: 800px;
+			color: #c7d8fb;
+		}
+
+		.pill-row {
+			margin-top: 16px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.pill {
+			border: 1px solid rgba(207, 224, 255, 0.35);
+			border-radius: 999px;
+			padding: 8px 12px;
+			font-size: 13px;
+			color: #eaf2ff;
+			background: rgba(207, 224, 255, 0.1);
+		}
+
+		.grid {
+			margin-top: 20px;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(280px, 1fr));
+			gap: 16px;
+		}
+
+		.card {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			box-shadow: var(--shadow);
+			padding: 18px;
+		}
+
+		.card h2 {
+			margin: 0 0 8px;
+			font-size: 20px;
+		}
+
+		.card p {
+			margin: 0 0 14px;
+			color: var(--muted);
+			font-size: 14px;
+		}
+
+		.mini {
+			font-family: 'IBM Plex Mono', Consolas, monospace;
+			font-size: 12px;
+			color: #c5d7ff;
+			margin-bottom: 10px;
+			background: #122650;
+			border: 1px solid #34548f;
+			border-radius: 10px;
+			padding: 7px 9px;
+			display: inline-block;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 13px;
+		}
+
+		th,
+		td {
+			border-bottom: 1px solid #2a4270;
+			padding: 8px;
+			text-align: left;
+		}
+
+		th {
+			color: #c8d9ff;
+			background: #13274f;
+			position: sticky;
+			top: 0;
+		}
+
+		.table-wrap {
+			max-height: 280px;
+			overflow: auto;
+			border: 1px solid #2a4270;
+			border-radius: 10px;
+		}
+
+		.ctrl-row {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin-bottom: 10px;
+		}
+
+		input,
+		select,
+		textarea,
+		button {
+			font: inherit;
+		}
+
+		input,
+		select,
+		textarea {
+			border: 1px solid #355387;
+			border-radius: 10px;
+			padding: 9px 10px;
+			background: #0c1834;
+			color: var(--ink);
+		}
+
+		textarea {
+			width: 100%;
+			min-height: 86px;
+			resize: vertical;
+		}
+
+		.btn {
+			border: 0;
+			border-radius: 10px;
+			padding: 9px 13px;
+			cursor: pointer;
+			background: var(--accent);
+			color: #fff;
+			font-weight: 600;
+		}
+
+		.btn:hover {
+			background: var(--accent-dark);
+		}
+
+		.btn.alt {
+			background: #1f3c70;
+		}
+
+		.btn.warn {
+			background: var(--warning);
+		}
+
+		.btn.danger {
+			background: var(--danger);
+		}
+
+		/* Professional backup action button set */
+		.btn.backup-create {
+			background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+			box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+		}
+
+		.btn.backup-create:hover {
+			background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+		}
+
+		.btn.backup-download {
+			background: linear-gradient(135deg, #334e7d 0%, #2d456f 100%);
+			box-shadow: 0 6px 14px rgba(31, 60, 112, 0.35);
+		}
+
+		.btn.backup-download:hover {
+			background: linear-gradient(135deg, #2d456f 0%, #273d62 100%);
+		}
+
+		.btn.backup-restore {
+			background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
+			box-shadow: 0 6px 14px rgba(126, 34, 206, 0.35);
+		}
+
+		.btn.backup-restore:hover {
+			background: linear-gradient(135deg, #7e22ce 0%, #6b21a8 100%);
+		}
+
+		.list {
+			margin: 10px 0 0;
+			padding: 0;
+			list-style: none;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.chip {
+			border: 1px solid #37578f;
+			background: #122650;
+			border-radius: 999px;
+			padding: 6px 10px;
+			font-size: 12px;
+			display: inline-flex;
+			gap: 8px;
+			align-items: center;
+		}
+
+		.chip button {
+			border: 0;
+			background: transparent;
+			color: #ff8c8c;
+			cursor: pointer;
+			font-weight: 700;
+			line-height: 1;
+		}
+
+		.rule-grid {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 8px 12px;
+			align-items: center;
+			margin-bottom: 12px;
+		}
+
+		.rule-grid label {
+			color: #bed0f5;
+			font-size: 13px;
+		}
+
+		.status {
+			margin-top: 10px;
+			border-radius: 10px;
+			padding: 8px 10px;
+			font-size: 13px;
+			display: none;
+		}
+
+		.status.show {
+			display: block;
+		}
+
+		.status.ok {
+			background: #112f2a;
+			color: #6fe3c0;
+			border: 1px solid #1e5a4f;
+		}
+
+		.status.info {
+			background: #122650;
+			color: #9fc1ff;
+			border: 1px solid #355387;
+		}
+
+		.status.err {
+			background: #35131a;
+			color: #ff9fa6;
+			border: 1px solid #6f2432;
+		}
+
+		.foot {
+			margin-top: 16px;
+			font-size: 12px;
+			color: #8ea6d4;
+			text-align: center;
+		}
+
+		@media (max-width: 960px) {
+			.grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="shell">
+		<section class="hero">
+			<h1>System Administrator (IT Personnel)</h1>
+			<p class="sub">Central control panel for secure operations: role-based access, audit transparency, adaptable configuration, and resilient backup & recovery.</p>
+			<div class="pill-row">
+			<span class="pill">Role-Based Access Control</span>
+			<span class="pill">Audit Trail Logging</span>
+			<span class="pill">System Configuration</span>
+			<span class="pill">Data Backup and Recovery</span>
+			</div>
+		</section>
+
+		<section class="grid">
+			<article class="card">
+			<div class="mini">RBAC</div>
+				<h2>Role-Based Access Control</h2>
+				<p>Manage permissions for Job Seekers, Employers, and Admins to ensure secure system operation.</p>
+
+				<div class="table-wrap">
+					<table id="rbacTable">
+						<thead>
+							<tr>
+								<th>Permission</th>
+								<th>Job Seeker</th>
+								<th>Employer</th>
+								<th>Admin</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+
+				<div class="ctrl-row" style="margin-top: 10px;">
+					<button class="btn" id="saveRbacBtn">Save Permissions</button>
+					<button class="btn alt" id="resetRbacBtn">Reset Defaults</button>
+				</div>
+			</article>
+
+			<article class="card">
+			<div class="mini">AUDIT</div>
+				<h2>Audit Trail Logging</h2>
+				<p>Track applications, postings, and updates with timestamps to maintain transparency and accountability.</p>
+
+				<div class="ctrl-row">
+					<input id="auditSearch" type="text" placeholder="Search actor/action/entity" />
+					<select id="auditActionFilter">
+						<option value="">All Actions</option>
+						<option value="create">Create</option>
+						<option value="update">Update</option>
+						<option value="delete">Delete</option>
+						<option value="login">Login</option>
+						<option value="backup">Backup</option>
+						<option value="restore">Restore</option>
+					</select>
+					<button class="btn alt" id="exportAuditBtn">Export CSV</button>
+				</div>
+
+				<div class="table-wrap">
+					<table id="auditTable">
+						<thead>
+							<tr>
+								<th>Time</th>
+								<th>Actor</th>
+								<th>Action</th>
+								<th>Entity</th>
+								<th>Details</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</article>
+
+			<article class="card">
+			<div class="mini">CONFIG</div>
+				<h2>System Configuration</h2>
+				<p>Manage job categories, skill tags, and matching rules so the system stays adaptable.</p>
+
+				<h3 style="margin: 8px 0 6px; font-size: 16px;">Job Categories</h3>
+				<div class="ctrl-row">
+					<input id="newCategoryInput" type="text" placeholder="Add category" />
+					<button class="btn" id="addCategoryBtn">Add</button>
+				</div>
+				<ul class="list" id="categoryList"></ul>
+
+				<h3 style="margin: 14px 0 6px; font-size: 16px;">Skill Tags</h3>
+				<div class="ctrl-row">
+					<input id="newSkillInput" type="text" placeholder="Add skill tag" />
+					<button class="btn" id="addSkillBtn">Add</button>
+				</div>
+				<ul class="list" id="skillList"></ul>
+
+				<h3 style="margin: 14px 0 8px; font-size: 16px;">Matching Rules</h3>
+				<div class="rule-grid">
+					<label for="weightSkills">Skill Match Weight</label>
+					<input id="weightSkills" type="number" min="0" max="100" step="1" />
+
+					<label for="weightExperience">Experience Weight</label>
+					<input id="weightExperience" type="number" min="0" max="100" step="1" />
+
+					<label for="weightEducation">Education Weight</label>
+					<input id="weightEducation" type="number" min="0" max="100" step="1" />
+
+					<label for="minimumScore">Minimum Match Score (%)</label>
+					<input id="minimumScore" type="number" min="0" max="100" step="1" />
+				</div>
+
+				<div class="ctrl-row">
+					<button class="btn" id="saveConfigBtn">Save Configuration</button>
+				</div>
+			</article>
+
+			<article class="card">
+			<div class="mini">BACKUP</div>
+				<h2>Data Backup and Recovery</h2>
+				<p>Protect job postings, resumes, and user data to ensure safety and continuity.</p>
+
+				<div class="ctrl-row">
+					<button class="btn backup-create" id="backupBtn">Create Backup</button>
+					<button class="btn backup-download" id="downloadLatestBackupBtn">Download Latest</button>
+				</div>
+
+				<div class="ctrl-row" style="margin-top: 8px;">
+					<input id="restoreFileInput" type="file" accept="application/json" />
+					<button class="btn backup-restore" id="restoreBtn">Restore from File</button>
+				</div>
+
+				<div class="table-wrap" style="margin-top: 10px; max-height: 180px;">
+					<table id="backupTable">
+						<thead>
+							<tr>
+								<th>Timestamp</th>
+								<th>Included Data</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+
+				<div style="margin-top: 10px;">
+					<label for="backupNotes" style="display: block; margin-bottom: 6px; font-size: 13px; color: #9db0d8;">Recovery Notes</label>
+					<textarea id="backupNotes" placeholder="Add internal notes for recovery procedures..."></textarea>
+				</div>
+			</article>
+		</section>
+
+		<div class="status" id="statusBox"></div>
+		<p class="foot">System Administrator Panel for Job Link Local</p>
+	</main>
+
+	<script>
+		const STORAGE_KEYS = {
+			rbac: 'sysadmin_rbac',
+			audit: 'sysadmin_audit',
+			config: 'sysadmin_config',
+			backups: 'sysadmin_backups',
+			notes: 'sysadmin_recovery_notes'
+		};
+
+		const defaultRbac = {
+			permissions: [
+				'view_jobs',
+				'apply_to_job',
+				'post_job',
+				'review_applications',
+				'manage_users',
+				'manage_permissions',
+				'configure_system',
+				'backup_recovery'
+			],
+			roles: {
+				job_seeker: ['view_jobs', 'apply_to_job'],
+				employer: ['view_jobs', 'post_job', 'review_applications'],
+				admin: ['view_jobs', 'review_applications', 'manage_users', 'manage_permissions', 'configure_system', 'backup_recovery']
+			}
+		};
+
+		const defaultConfig = {
+			categories: ['Healthcare', 'Technology', 'Business', 'Operations'],
+			skillTags: ['communication', 'excel', 'customer service', 'javascript', 'networking'],
+			matchingRules: {
+				weightSkills: 50,
+				weightExperience: 30,
+				weightEducation: 20,
+				minimumScore: 60
+			}
+		};
+
+		const seedAudit = [
+			{ time: new Date(Date.now() - 1000 * 60 * 48).toISOString(), actor: 'admin:itso', action: 'update', entity: 'matching_rules', details: 'Adjusted skill weight to 50%' },
+			{ time: new Date(Date.now() - 1000 * 60 * 112).toISOString(), actor: 'employer:alpha', action: 'create', entity: 'job_posting', details: 'Posted Warehouse Coordinator' },
+			{ time: new Date(Date.now() - 1000 * 60 * 200).toISOString(), actor: 'jobseeker:maria', action: 'create', entity: 'application', details: 'Applied to Staff Nurse' }
+		];
+
+		const statusBox = document.getElementById('statusBox');
+
+		function showStatus(message, type) {
+			statusBox.className = 'status show';
+			statusBox.classList.add(type || 'info');
+			statusBox.textContent = message;
+			setTimeout(() => {
+				statusBox.className = 'status';
+				statusBox.textContent = '';
+			}, 2600);
+		}
+
+		function readJson(key, fallback) {
+			try {
+				const value = localStorage.getItem(key);
+				return value ? JSON.parse(value) : fallback;
+			} catch (error) {
+				return fallback;
+			}
+		}
+
+		function writeJson(key, value) {
+			localStorage.setItem(key, JSON.stringify(value));
+		}
+
+		function appendAudit(action, entity, details, actor = 'admin:system') {
+			const logs = readJson(STORAGE_KEYS.audit, seedAudit);
+			logs.unshift({ time: new Date().toISOString(), actor, action, entity, details });
+			writeJson(STORAGE_KEYS.audit, logs.slice(0, 200));
+			renderAudit();
+		}
+
+		function initRbac() {
+			const rbac = readJson(STORAGE_KEYS.rbac, defaultRbac);
+			const tbody = document.querySelector('#rbacTable tbody');
+			tbody.innerHTML = '';
+
+			rbac.permissions.forEach((permission) => {
+				const row = document.createElement('tr');
+				row.innerHTML = `
+					<td>${permission}</td>
+					<td><input type="checkbox" data-role="job_seeker" data-perm="${permission}" ${rbac.roles.job_seeker.includes(permission) ? 'checked' : ''}></td>
+					<td><input type="checkbox" data-role="employer" data-perm="${permission}" ${rbac.roles.employer.includes(permission) ? 'checked' : ''}></td>
+					<td><input type="checkbox" data-role="admin" data-perm="${permission}" ${rbac.roles.admin.includes(permission) ? 'checked' : ''}></td>
+				`;
+				tbody.appendChild(row);
+			});
+		}
+
+		function saveRbac() {
+			const rbac = { permissions: [...defaultRbac.permissions], roles: { job_seeker: [], employer: [], admin: [] } };
+			document.querySelectorAll('#rbacTable input[type="checkbox"]').forEach((checkbox) => {
+				if (checkbox.checked) {
+					rbac.roles[checkbox.dataset.role].push(checkbox.dataset.perm);
+				}
+			});
+			writeJson(STORAGE_KEYS.rbac, rbac);
+			appendAudit('update', 'rbac', 'Updated role permissions');
+			showStatus('Permissions saved successfully.', 'ok');
+		}
+
+		function initConfig() {
+			const config = readJson(STORAGE_KEYS.config, defaultConfig);
+			renderChipList('categoryList', config.categories, 'category');
+			renderChipList('skillList', config.skillTags, 'skill');
+			document.getElementById('weightSkills').value = config.matchingRules.weightSkills;
+			document.getElementById('weightExperience').value = config.matchingRules.weightExperience;
+			document.getElementById('weightEducation').value = config.matchingRules.weightEducation;
+			document.getElementById('minimumScore').value = config.matchingRules.minimumScore;
+		}
+
+		function renderChipList(listId, values, type) {
+			const list = document.getElementById(listId);
+			list.innerHTML = '';
+			values.forEach((value, index) => {
+				const item = document.createElement('li');
+				item.className = 'chip';
+				item.innerHTML = `<span>${value}</span><button type="button" data-type="${type}" data-index="${index}" aria-label="Remove ${value}">x</button>`;
+				list.appendChild(item);
+			});
+		}
+
+		function updateConfigCollections(actionType, value, collectionName) {
+			const config = readJson(STORAGE_KEYS.config, defaultConfig);
+			const target = collectionName === 'category' ? config.categories : config.skillTags;
+
+			if (actionType === 'add') {
+				const clean = String(value || '').trim();
+				if (!clean) return;
+				if (!target.some((item) => item.toLowerCase() === clean.toLowerCase())) {
+					target.push(clean);
+					appendAudit('update', collectionName + '_config', 'Added ' + clean);
+				}
+			}
+
+			if (actionType === 'remove') {
+				target.splice(value, 1);
+				appendAudit('update', collectionName + '_config', 'Removed item at index ' + value);
+			}
+
+			writeJson(STORAGE_KEYS.config, config);
+			initConfig();
+		}
+
+		function saveConfig() {
+			const config = readJson(STORAGE_KEYS.config, defaultConfig);
+			config.matchingRules.weightSkills = Number(document.getElementById('weightSkills').value);
+			config.matchingRules.weightExperience = Number(document.getElementById('weightExperience').value);
+			config.matchingRules.weightEducation = Number(document.getElementById('weightEducation').value);
+			config.matchingRules.minimumScore = Number(document.getElementById('minimumScore').value);
+
+			const totalWeight = config.matchingRules.weightSkills + config.matchingRules.weightExperience + config.matchingRules.weightEducation;
+			if (totalWeight !== 100) {
+				showStatus('Weights must total exactly 100%.', 'err');
+				return;
+			}
+
+			writeJson(STORAGE_KEYS.config, config);
+			appendAudit('update', 'matching_rules', 'Saved matching rule weights and threshold');
+			showStatus('System configuration saved.', 'ok');
+		}
+
+		function renderAudit() {
+			const logs = readJson(STORAGE_KEYS.audit, seedAudit);
+			const search = document.getElementById('auditSearch').value.toLowerCase().trim();
+			const actionFilter = document.getElementById('auditActionFilter').value;
+			const tbody = document.querySelector('#auditTable tbody');
+
+			const rows = logs.filter((item) => {
+				const text = `${item.actor} ${item.action} ${item.entity} ${item.details}`.toLowerCase();
+				const matchesSearch = !search || text.includes(search);
+				const matchesAction = !actionFilter || item.action === actionFilter;
+				return matchesSearch && matchesAction;
+			});
+
+			tbody.innerHTML = '';
+			rows.forEach((item) => {
+				const tr = document.createElement('tr');
+				tr.innerHTML = `
+					<td>${new Date(item.time).toLocaleString()}</td>
+					<td>${item.actor}</td>
+					<td>${item.action}</td>
+					<td>${item.entity}</td>
+					<td>${item.details}</td>
+				`;
+				tbody.appendChild(tr);
+			});
+		}
+
+		function exportAuditCsv() {
+			const logs = readJson(STORAGE_KEYS.audit, seedAudit);
+			const rows = [['time', 'actor', 'action', 'entity', 'details']].concat(
+				logs.map((l) => [l.time, l.actor, l.action, l.entity, l.details])
+			);
+			const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+			const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = 'system-audit-log.csv';
+			a.click();
+			URL.revokeObjectURL(url);
+			appendAudit('backup', 'audit_log', 'Exported audit log to CSV');
+			showStatus('Audit log exported.', 'info');
+		}
+
+		function buildBackupSnapshot() {
+			return {
+				createdAt: new Date().toISOString(),
+				data: {
+					users: readJson('users', []),
+					jobs: readJson('adminJobs', []),
+					applications: readJson('applications', []),
+					rbac: readJson(STORAGE_KEYS.rbac, defaultRbac),
+					config: readJson(STORAGE_KEYS.config, defaultConfig),
+					audit: readJson(STORAGE_KEYS.audit, seedAudit)
+				}
+			};
+		}
+
+		function createBackup() {
+			const snapshot = buildBackupSnapshot();
+			const backups = readJson(STORAGE_KEYS.backups, []);
+			backups.unshift(snapshot);
+			writeJson(STORAGE_KEYS.backups, backups.slice(0, 20));
+			renderBackups();
+			appendAudit('backup', 'system', 'Created full system backup');
+			showStatus('Backup created successfully.', 'ok');
+		}
+
+		function renderBackups() {
+			const backups = readJson(STORAGE_KEYS.backups, []);
+			const tbody = document.querySelector('#backupTable tbody');
+			tbody.innerHTML = '';
+			backups.forEach((b) => {
+				const datasets = Object.keys((b && b.data) || {}).join(', ');
+				const tr = document.createElement('tr');
+				tr.innerHTML = `<td>${new Date(b.createdAt).toLocaleString()}</td><td>${datasets}</td>`;
+				tbody.appendChild(tr);
+			});
+		}
+
+		function downloadLatestBackup() {
+			const backups = readJson(STORAGE_KEYS.backups, []);
+			if (!backups.length) {
+				showStatus('No backup available to download.', 'err');
+				return;
+			}
+
+			const latest = backups[0];
+			const blob = new Blob([JSON.stringify(latest, null, 2)], { type: 'application/json' });
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = `joblink-backup-${Date.now()}.json`;
+			a.click();
+			URL.revokeObjectURL(url);
+			showStatus('Latest backup downloaded.', 'info');
+		}
+
+		function restoreFromFile() {
+			const input = document.getElementById('restoreFileInput');
+			const file = input.files && input.files[0];
+			if (!file) {
+				showStatus('Select a backup file first.', 'err');
+				return;
+			}
+
+			const reader = new FileReader();
+			reader.onload = () => {
+				try {
+					const parsed = JSON.parse(String(reader.result || '{}'));
+					if (!parsed.data) {
+						showStatus('Invalid backup format.', 'err');
+						return;
+					}
+
+					if (!confirm('This will overwrite current local system data. Continue restore?')) return;
+
+					localStorage.setItem('users', JSON.stringify(parsed.data.users || []));
+					localStorage.setItem('adminJobs', JSON.stringify(parsed.data.jobs || []));
+					localStorage.setItem('applications', JSON.stringify(parsed.data.applications || []));
+					writeJson(STORAGE_KEYS.rbac, parsed.data.rbac || defaultRbac);
+					writeJson(STORAGE_KEYS.config, parsed.data.config || defaultConfig);
+					writeJson(STORAGE_KEYS.audit, parsed.data.audit || seedAudit);
+
+					appendAudit('restore', 'system', 'Restored backup data from file');
+					initRbac();
+					initConfig();
+					renderAudit();
+					showStatus('Backup restored successfully.', 'ok');
+				} catch (error) {
+					showStatus('Failed to parse backup file.', 'err');
+				}
+			};
+			reader.readAsText(file);
+		}
+
+		document.getElementById('saveRbacBtn').addEventListener('click', saveRbac);
+		document.getElementById('resetRbacBtn').addEventListener('click', () => {
+			writeJson(STORAGE_KEYS.rbac, defaultRbac);
+			initRbac();
+			appendAudit('update', 'rbac', 'Reset permissions to defaults');
+			showStatus('RBAC reset to defaults.', 'info');
+		});
+
+		document.getElementById('addCategoryBtn').addEventListener('click', () => {
+			const input = document.getElementById('newCategoryInput');
+			updateConfigCollections('add', input.value, 'category');
+			input.value = '';
+		});
+
+		document.getElementById('addSkillBtn').addEventListener('click', () => {
+			const input = document.getElementById('newSkillInput');
+			updateConfigCollections('add', input.value, 'skill');
+			input.value = '';
+		});
+
+		document.getElementById('categoryList').addEventListener('click', (event) => {
+			const button = event.target.closest('button[data-type="category"]');
+			if (!button) return;
+			updateConfigCollections('remove', Number(button.dataset.index), 'category');
+		});
+
+		document.getElementById('skillList').addEventListener('click', (event) => {
+			const button = event.target.closest('button[data-type="skill"]');
+			if (!button) return;
+			updateConfigCollections('remove', Number(button.dataset.index), 'skill');
+		});
+
+		document.getElementById('saveConfigBtn').addEventListener('click', saveConfig);
+
+		document.getElementById('auditSearch').addEventListener('input', renderAudit);
+		document.getElementById('auditActionFilter').addEventListener('change', renderAudit);
+		document.getElementById('exportAuditBtn').addEventListener('click', exportAuditCsv);
+
+		document.getElementById('backupBtn').addEventListener('click', createBackup);
+		document.getElementById('downloadLatestBackupBtn').addEventListener('click', downloadLatestBackup);
+		document.getElementById('restoreBtn').addEventListener('click', restoreFromFile);
+
+		document.getElementById('backupNotes').addEventListener('input', (event) => {
+			localStorage.setItem(STORAGE_KEYS.notes, event.target.value);
+		});
+
+		if (!localStorage.getItem(STORAGE_KEYS.audit)) {
+			writeJson(STORAGE_KEYS.audit, seedAudit);
+		}
+
+		document.getElementById('backupNotes').value = localStorage.getItem(STORAGE_KEYS.notes) || '';
+		initRbac();
+		initConfig();
+		renderAudit();
+		renderBackups();
+	</script>
+</body>
+</html>
